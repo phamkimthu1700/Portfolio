@@ -1,0 +1,8 @@
+# Only the website goes into git (decided 17/12/2026: the GitHub repo is public).
+# Everything else stays on this computer only: CV, notes, research, case-study drafts,
+# design sources (incl. unblurred ISMANAGE screenshots and original portrait photos), CLAUDE.md, plan.md.
+/*
+!/.gitignore
+!/site/
+
+.DS_Store

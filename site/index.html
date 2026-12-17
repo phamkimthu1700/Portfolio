@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kim Thu — UXUI Designer</title>
+  <meta name="description" content="UXUI Designer for web and app: research, user flows, UI and design systems. Based in Vietnam (GMT+7), open to remote roles.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%232f3cff'/%3E%3C/svg%3E">
+
+  <!-- Fonts: Geist, Geist Mono, Inter — all SIL Open Font License -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400&family=Geist+Mono:wght@400;500&family=Inter:wght@400&display=swap">
+
+  <link rel="stylesheet" href="css/style.css?v=12">
+  <script src="js/main.js?v=25" defer></script>
+</head>
+<body>
+
+  <!-- ============ HERO ============
+       .hero-pin holds the hero in place for a while on scroll (js adds .is-pinned) so the butterfly
+       can fly around the portrait, then grow and dissolve into About (js/main.js → 11). -->
+  <div class="hero-pin">
+  <div class="hero-stage">
+  <header class="hero" id="top">
+    <div class="wrap hero__inner">
+      <nav class="topbar mono-label" aria-label="Main">
+        <a class="topbar__brand" href="#top"><span>Kim Thu</span> <span class="is-mute">— UXUI Designer</span></a>
+        <ul class="topbar__nav">
+          <li><a href="#work">Work</a></li>
+          <li><a href="#" data-todo>Resume</a></li>
+          <li><a href="#about">Info</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <span class="topbar__meta">NO/2026 — Portfolio</span>
+      </nav>
+
+      <div class="hero__cols">
+        <div class="hero__col hero__col--left">
+          <p class="hero__label mono-label"><span class="hero__marker"></span>(01) The problem</p>
+          <h1 class="display">Users don’t quit <br class="br-d"><span class="nw">complex products.</span> <br>They quit <span class="nw">confusing ones.</span></h1>
+        </div>
+
+        <div class="hero__col hero__col--right">
+          <p class="hero__label mono-label"><span class="hero__marker"></span>(02) What I do</p>
+          <p class="display">Let me <br class="br-d"><span class="is-accent">untangle</span> <br class="br-d">yours.</p>
+          <p class="hero__intro">UXUI Designer for web and app: research, user flows, UI and design systems. Based in Vietnam (GMT+7), open to remote roles.</p>
+          <ul class="bricks mono-s" aria-label="Tools">
+            <li class="bricks__row bricks__row--top"><span class="brick">Figma</span></li>
+            <li class="bricks__row bricks__row--bottom">
+              <span class="brick">Photoshop</span><span class="brick brick--tall">Illustration</span><span class="brick">Indesign</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <figure class="portrait" aria-label="Portrait of Kim Thu">
+        <img class="portrait__img portrait__img--default" src="assets/img/portrait-default.png" alt="Portrait of Kim Thu" width="1000" height="1000">
+        <img class="portrait__img portrait__img--hover" src="assets/img/portrait-hover.png" alt="" width="1000" height="1000" aria-hidden="true">
+        <span class="portrait__accent" aria-hidden="true"></span>
+      </figure>
+    </div>
+  </header>
+
+  <!-- Butterfly crossing the hero → about boundary (colour change is baked into the image).
+       With JS the canvas draws it instead; this image stays as the fallback and the anchor. -->
+  <div class="seam" aria-hidden="true">
+    <img class="bf bf--hero" src="assets/img/butterfly-hero.png" alt="" width="1758" height="831">
+  </div>
+  </div><!-- /.hero-stage -->
+  </div><!-- /.hero-pin -->
+
+  <main>
+    <!-- ============ (00) ABOUT — STATEMENT ============
+         .about-pin holds About in place for a while on scroll (js adds .is-pinned) so its butterfly can
+         fly round the statement in depth and land back on the edge to Work (js/main.js → 14). -->
+    <div class="about-pin">
+    <div class="about-stage">
+    <section class="about" id="about">
+      <div class="wrap about__inner">
+        <p class="label mono-label"><span class="label__sq"></span>(00) About — UXUI Designer, remote</p>
+
+        <div class="chips mono-s">
+          <div class="chip">
+            <img src="assets/icons/clock.svg" alt="" width="28" height="28">
+            <p>Vietnam · GMT+7<br><span data-local-time>09:41</span> local time</p>
+          </div>
+          <div class="chip">
+            <img src="assets/icons/status.svg" alt="" width="28" height="28">
+            <p>Open to<br>remote roles</p>
+          </div>
+        </div>
+
+        <!-- Words light up one by one while scrolling (js/main.js → statement reveal) -->
+        <p class="statement" data-reveal>Exam prep, biotech, internal tools. Different users, same knot: <span class="is-accent">too much on screen, too little that's clear</span>. I pull it apart until the next step is obvious.</p>
+      </div>
+    </section>
+
+    <div class="seam" aria-hidden="true">
+      <img class="bf bf--about" src="assets/img/butterfly-statement.png" alt="" width="1758" height="831">
+    </div>
+    </div><!-- /.about-stage -->
+    </div><!-- /.about-pin -->
+
+    <!-- ============ (01) FEATURED CASE STUDY — SCAN LINE ============ -->
+    <section class="work" id="work">
+      <!-- Scroll-driven scan line (idea: the "comparison section" pin, scrunch.com):
+           the stage pins while you scroll and the card slides right → left across a fixed line.
+           Right of the line = raw incoming brief, left of it = the finished case. -->
+      <div class="work__pin">
+      <div class="work__stage">
+      <div class="wrap work__head">
+        <div class="work__titleblock">
+          <p class="label mono-label"><span class="label__sq"></span>(01) Featured case study — Issue Management</p>
+          <h2 class="work__title">Issues handled.<br>Users stayed.</h2>
+        </div>
+        <p class="work__how">Requests came in from everywhere, then went quiet. <br class="br-d">I gave every issue one shared status, and people kept using it.</p>
+      </div>
+
+      <div class="wrap fcard-wrap">
+        <article class="fcard">
+          <div class="fcard__body">
+            <!-- Finished side (clipped at the scan line) -->
+            <div class="fcard__finished fcard__layer">
+              <div class="fcard__strip">
+                <img src="assets/img/featured-strip-sharp.jpg" alt="Issue Management dashboard: a greeting, a progress gauge and issue counts by status" width="2624" height="560">
+              </div>
+              <div class="fcard__text">
+                <div class="fcard__row">
+                  <div class="fcard__titleblock">
+                    <p class="mono-label fcard__meta">01 · Product design · B2B web app · 7 weeks</p>
+                    <h3 class="fcard__title">Issue Management System</h3>
+                  </div>
+                  <p class="fcard__problem">Issues came in by email, chat and paper. No one could see their status, so people asked again and duplicates piled up.</p>
+                </div>
+
+                <div class="fcard__row">
+                  <div class="fcard__changed">
+                    <p class="mono-label fcard__kicker fcard__kicker--dim">What I changed</p>
+                    <p>→&nbsp; One queue, sorted by status</p>
+                    <p>→&nbsp; One progress bar both sides can read</p>
+                    <p>→&nbsp; The requester confirms when it’s solved</p>
+                  </div>
+                  <div class="fcard__outcome">
+                    <p class="mono-label fcard__kicker fcard__kicker--accent">Outcome</p>
+                    <p class="fcard__outcome-text">More people started using it, and usage stayed steady.</p>
+                    <!-- TODO: replace [+X%] / [X%] with real numbers -->
+                    <div class="stats">
+                      <div class="stat">
+                        <p class="stat__num">[+X%]</p>
+                        <p class="mono-s stat__label">active users<br>since launch</p>
+                      </div>
+                      <div class="stat">
+                        <p class="stat__num">[X%]</p>
+                        <p class="mono-s stat__label">still active<br>every month</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <a class="mono-label fcard__cta link-arrow" href="#" data-todo>Read the case study →</a>
+              </div>
+            </div>
+
+            <!-- Raw side: the incoming brief (clipped from the scan line) -->
+            <div class="fcard__raw fcard__layer" aria-hidden="true">
+              <span class="fcard__raw-card"></span>
+              <img class="fcard__dots" src="assets/img/featured-strip-dots.png" alt="" width="2624" height="560">
+              <span class="fcard__raw-screen"></span>
+              <p class="fcard__brief fcard__brief--1">brief: issues arrive by email, chat and paper · nobody can see the status · people ask again · duplicates pile up</p>
+              <p class="fcard__brief fcard__brief--2">users: requesters + admins · need: one shared status for every issue, readable by both sides</p>
+              <p class="mono-s fcard__status">status: incoming →</p>
+              <p class="mono-s fcard__more">···</p>
+            </div>
+
+            <!-- Live layer at the line: the screen breaks into cells + dots spill across (js/main.js → scan) -->
+            <canvas class="fcard__fx" aria-hidden="true"></canvas>
+            <span class="fcard__line" aria-hidden="true"></span>
+            <div class="fcard__tags" aria-hidden="true">
+              <span class="mono-s fcard__side fcard__side--left">← shipped</span>
+              <span class="mono-label fcard__pill">complex → obvious</span>
+              <span class="mono-s fcard__side fcard__side--right">incoming brief →</span>
+            </div>
+          </div>
+        </article>
+      </div>
+      </div><!-- /.work__stage -->
+      </div><!-- /.work__pin -->
+    </section>
+
+    <!-- ============ (02) ALL PROJECTS — HOVER LIST ============ -->
+    <section class="projects" id="projects">
+      <div class="wrap projects__inner">
+        <div class="projects__head">
+          <h2 class="projects__title">All projects</h2>
+          <p class="label mono-label projects__label"><span class="label__sq"></span><span>(02) Index — 4 projects · <span class="only-hover">hover to preview</span><span class="only-touch">tap to open</span></span></p>
+        </div>
+
+        <div class="plist">
+          <article class="prow" data-preview="ismanage">
+            <div class="prow__meta">
+              <p class="mono-label">NO/01</p>
+              <p class="mono-s prow__type">B2B · Web app</p>
+            </div>
+            <div class="prow__main">
+              <button class="prow__toggle" type="button" aria-expanded="false" aria-controls="prow-1">Issue Management</button>
+              <div class="prow__details" id="prow-1">
+                <div class="prow__details-inner">
+                  <p class="prow__summary">Complaints came in from too many channels. I designed one place to collect, track and resolve them.</p>
+                  <a class="mono-label prow__link link-arrow" href="#" data-todo>View case study →</a>
+                  <img class="prow__thumb" src="assets/img/preview-ismanage.png" alt="" loading="lazy">
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="prow" data-preview="getgo">
+            <div class="prow__meta">
+              <p class="mono-label">NO/02</p>
+              <p class="mono-s prow__type">E-commerce · Web</p>
+            </div>
+            <div class="prow__main">
+              <button class="prow__toggle" type="button" aria-expanded="false" aria-controls="prow-2">GETGO Game Store</button>
+              <div class="prow__details" id="prow-2">
+                <div class="prow__details-inner">
+                  <!-- Draft summary, taken from case-studies/getgo.md -->
+                  <p class="prow__summary">Players came to buy a game, then got stuck in crowded pages and a long checkout. I redesigned the path from browsing to paying.</p>
+                  <a class="mono-label prow__link link-arrow" href="#" data-todo>View case study →</a>
+                  <img class="prow__thumb" src="assets/previews/getgo.jpg" alt="" loading="lazy">
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="prow" data-preview="apsm">
+            <div class="prow__meta">
+              <p class="mono-label">NO/03</p>
+              <p class="mono-s prow__type">EdTech · Mobile app</p>
+            </div>
+            <div class="prow__main">
+              <button class="prow__toggle" type="button" aria-expanded="false" aria-controls="prow-3">APSM Learning App</button>
+              <div class="prow__details" id="prow-3">
+                <div class="prow__details-inner">
+                  <!-- Draft summary, taken from case-studies/apsm.md -->
+                  <p class="prow__summary">Students had to ask the training office for results, and course materials were hard to find. In this student project, I put check-in, schedule, materials and results in their pocket.</p>
+                  <a class="mono-label prow__link link-arrow" href="#" data-todo>View case study →</a>
+                  <img class="prow__thumb" src="assets/previews/apsm.png" alt="" loading="lazy">
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="prow" data-preview="furrywell">
+            <div class="prow__meta">
+              <p class="mono-label">NO/04</p>
+              <p class="mono-s prow__type">Pet care · IoT<br><span class="sep-m"> · </span>Mobile app</p>
+            </div>
+            <div class="prow__main">
+              <button class="prow__toggle" type="button" aria-expanded="false" aria-controls="prow-4">FurryWell Pet Care</button>
+              <div class="prow__details" id="prow-4">
+                <div class="prow__details-inner">
+                  <!-- Draft summary, taken from case-studies/furrywell.md -->
+                  <p class="prow__summary">Busy owners can’t watch their pets all day. Our team concept turns smart collar and smart toilet data into clear next steps.</p>
+                  <a class="mono-label prow__link link-arrow" href="#" data-todo>View case study →</a>
+                  <img class="prow__thumb" src="assets/previews/furrywell.png" alt="" loading="lazy">
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <div class="plist__divider" role="presentation"></div>
+
+          <a class="prow prow--archive" href="#" data-todo>
+            <div class="prow__meta">
+              <p class="mono-label">Archive</p>
+              <p class="mono-s prow__type">Graphic design<br><span class="sep-m"> · </span>2019–2022</p>
+            </div>
+            <div class="prow__main">
+              <span class="prow__toggle">Archive ↗</span>
+            </div>
+          </a>
+
+          <!-- Desktop preview frame: one image per project, shown on hover -->
+          <div class="ppreview" aria-hidden="true">
+            <img class="ppreview__img ppreview__img--dissolve" data-for="ismanage" src="assets/img/preview-ismanage.png" alt="">
+            <img class="ppreview__img ppreview__img--plain" data-for="getgo" src="assets/previews/getgo.jpg" alt="" loading="lazy">
+            <img class="ppreview__img ppreview__img--plain" data-for="apsm" src="assets/previews/apsm.png" alt="" loading="lazy">
+            <img class="ppreview__img ppreview__img--plain" data-for="furrywell" src="assets/previews/furrywell.png" alt="" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ (03) CONTACT — FOOTER ============ -->
+  <footer class="footer" id="contact">
+    <div class="wrap footer__inner">
+      <div class="footer__top">
+        <div class="footer__cta">
+          <p class="label mono-label"><span class="label__sq"></span>(03) Contact</p>
+          <h2 class="footer__headline">Got a complex <br>product? Let’s make it <br><span class="is-accent">obvious.</span></h2>
+        </div>
+
+        <img class="bf bf--footer" src="assets/img/butterfly-footer.png" alt="" width="1584" height="1368" aria-hidden="true">
+
+        <div class="footer__contact">
+          <p class="mono-s is-soft">Get in touch</p>
+          <div class="footer__links">
+            <a href="mailto:phamkimthu1700@gmail.com">phamkimthu1700@gmail.com</a>
+            <a href="tel:+84385971252">+84 385 971 252</a>
+          </div>
+          <div class="footer__buttons">
+            <!-- TODO: link to the resume PDF and LinkedIn profile -->
+            <a class="btn btn--accent mono-label" href="#" data-todo>Resume (PDF) ↗</a>
+            <a class="btn btn--ghost mono-label" href="#" data-todo>LinkedIn ↗</a>
+          </div>
+          <p class="mono-s is-soft">Based in Vietnam · GMT+7<br>Open to remote roles</p>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span class="footer__divider" role="presentation"></span>
+        <div class="footer__bar mono-s">
+          <p class="is-soft">© 2026 Pham Thi Kim Thu</p>
+          <p class="footer__nav"><a href="#work">Work</a> · <a href="#" data-todo>Resume</a> · <a href="#about">Info</a> · <a href="#contact">Contact</a></p>
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Custom cursor used over the project list (desktop only) -->
+  <img class="cursor-dot" src="assets/icons/cursor-dot.svg" alt="" width="26" height="26" aria-hidden="true">
+</body>
+</html>
