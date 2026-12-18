@@ -187,6 +187,16 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* Hero butterfly in flight (js/main.js → 11): a canvas over the page draws it; the PNG keeps its place */
 .bf.is-flying { visibility: hidden; }
+/* Pixel edges between sections (Figma "Edge dissolve", 1440 × 96 @2x): the darker surface creeps into the
+   lighter one in cells, and back. Centred on the boundary; 12px cells on the same grid as the background dots
+   (both start at x = 0), repeated sideways on screens wider than 1440. */
+.hero-stage { position: relative; z-index: 1; }   /* so the edge's lower half shows over About */
+.edge {
+  position: absolute; left: 0; right: 0; height: 96px; pointer-events: none;
+  background-repeat: repeat-x; background-position: 0 0; background-size: 1440px 96px;
+}
+.edge--hero { bottom: -48px; background-image: url("../assets/img/edge-hero-about.png"); }
+.edge--footer { top: -48px; background-image: url("../assets/img/edge-projects-footer.png"); }
 /* About holds while its butterfly flies (js → 14); the space under it is Work's cobalt, so Work just rises in */
 .about-pin { background: var(--accent); }
 .about-pin.is-pinned::after { content: ""; display: block; height: var(--travel, 110vh); }

@@ -847,7 +847,7 @@
         // hold the hero for 90% of a screen; a hero taller than the screen holds with its bottom edge in view
         pinEl.classList.add('is-pinned');
         stageTop = Math.min(0, vh - stage.offsetHeight);
-        T = Math.round(vh * 0.9);
+        T = Math.round(vh * 0.6);
         pinEl.style.setProperty('--stage-top', stageTop + 'px');
         pinEl.style.setProperty('--travel', T + 'px');
         // then, while the hero leaves: until About's top is near the top of the screen
@@ -1369,7 +1369,7 @@
         // About holds at the top of the screen for a bit more than a screen of scrolling
         pinEl.classList.add('is-pinned');
         stageTop = Math.min(0, vh - stage.offsetHeight);
-        T = Math.round(vh * 1.1);
+        T = Math.round(vh * 0.65);
         pinEl.style.setProperty('--stage-top', stageTop + 'px');
         pinEl.style.setProperty('--travel', T + 'px');
         buildPath();
