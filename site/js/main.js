@@ -11,9 +11,13 @@
    9. Featured card: scroll-driven scan line (pinned, desktop)
    10. Cursor trail: grid dots bloom into pixel cells (desktop mouse)
    11. Hero butterfly: always flapping; on scroll it circles the portrait, grows, dissolves into About
-   12. Project preview: pixels that move out of the cursor's way
+   12. Project preview: opens whole, then shatters into pieces
    13. Hero drift: text and portrait float gently, with a soft parallax from the mouse
    14. About butterfly: flies round the statement in depth (far = small and faint), lands on the edge to Work
+   15. Pixel edges between sections: cells drift loose and fade, more as you scroll
+   16. Page text (not the project list): letters move out of the cursor's way and drift back
+   17. Resume page: "Save as PDF" opens the print dialog
+   18. Case studies: load the section images ahead of menu jumps
    ========================================================= */
 (() => {
   document.documentElement.classList.add('js');
@@ -218,10 +222,9 @@
 
     const MOVE = 0.5;       // share of the pinned scroll for the card to slide in
     const FINISH = 0.8;     // share of the pinned scroll the card needs to finish
-    const REST = 0.84;      // wheel scrolling stops here: the finished card, fully in view
+    const REST = 0.84;      // the #work link lands here: the finished card, fully in view
 
     let on = false, pinned = false, inView = false, first = true, raf = 0, last = 0;
-    let heldSince = 0, snapping = false, snapAt = 0;
     let u = 1, split = 0, cut = 0, sweep = 0, sweepT = 0, cardW = 0, cell = 7, cardH = 0, stageTop = 0, travel = 1, dpr = 1, ch = 0;
     let tx = 0, target = 0, glow = 0;
     let field = [];
@@ -322,10 +325,6 @@
       if (!on || !pinned) return null;
       return pinEl.getBoundingClientRect().top + window.scrollY - stageTop + travel * REST;
     }
-    function nextSectionY() {
-      const next = document.getElementById('projects') || pinEl.closest('section').nextElementSibling;
-      return next ? next.getBoundingClientRect().top + window.scrollY : null;
-    }
 
     function update() {
       if (!on) return;
@@ -334,10 +333,6 @@
       const pr = progress();
       target = split * (1 - smoothstep(pr / MOVE));
       sweepT = (cardW - split + 4) * smoothstep((pr - MOVE) / (FINISH - MOVE));
-      // remember when the page settled on the finished card (for the hold below)
-      const rest = restY();
-      if (rest != null && Math.abs(window.scrollY - rest) < 2) { if (!heldSince) heldSince = performance.now(); }
-      else heldSince = 0;
       if (first) { tx = target; sweep = sweepT; first = false; apply(); }
       if (inView) startLoop();
     }
@@ -466,27 +461,8 @@
     if ('ResizeObserver' in window) new ResizeObserver(relayout).observe(body);
     window.addEventListener('resize', relayout);
     dotsImg.addEventListener('load', () => { if (!raf) draw(performance.now(), 0); });
-    /* Wheel / trackpad (desktop smooth scroll):
-       scrolling down stops on the finished card, even mid-swipe, so it always plays in full;
-       the next scroll gesture moves on to the next section in one go.                       */
-    smooth.setGate((prev, next, d, fresh) => {
-      const now = performance.now();
-      if (snapping) {
-        // swallow the rest of the gesture that started the move (trackpad inertia)
-        if (!fresh || now - snapAt < 650) return prev;
-        snapping = false;
-      }
-      const rest = restY();
-      if (rest == null || d <= 0) return next;            // no pin, or scrolling up: as usual
-      if (prev < rest - 1) return Math.min(next, rest);   // card still running → stop on the finished card
-      if (prev > rest + 1) return next;                   // already past the hold
-      // holding on the finished card
-      if (fresh && heldSince && now - heldSince > 250) {
-        const y = nextSectionY();
-        if (y != null) { snapping = true; snapAt = now; return y; }
-      }
-      return rest;
-    });
+    /* Wheel / trackpad: no hard stop or jump here. The card is tied to the scroll position,
+       so it plays forward and backward with one continuous, smoothed scroll (→ 1).          */
 
     // Keyboard: tabbing to the case-study link scrolls on until the card is finished
     cardEl.addEventListener('focusin', () => {
@@ -538,6 +514,10 @@
       previews.forEach((img) => {
         img.classList.toggle('is-on', !!row && img.dataset.for === row.dataset.preview);
       });
+      // Long list: the preview frame moves next to the open row, but stays inside the list
+      if (row && pbox) {
+        pbox.style.top = Math.round(clamp(row.offsetTop - pbox.offsetHeight * 0.3, -36, Math.max(-36, list.offsetHeight - pbox.offsetHeight))) + 'px';
+      }
     };
 
     // Desktop: hover opens a row (short delay avoids flicker while the pointer passes over).
@@ -1038,13 +1018,11 @@
     }
   })();
 
-  /* ---------- 12. Project preview: pixels that scatter from the cursor ----------
-     Idea from a "pixel art effect kit" reference: an image made of pixels that move out of the
-     cursor's way and drift back. The open preview is cut into 8 px tiles; tiles near the cursor are
-     pushed away (the dissolved left part freely, the sharp screenshot only a little) and float back.
+  /* ---------- 12. Project preview: the image opens, then shatters ----------
+     The open preview is cut into 8 px tiles (the cursor no longer pushes them: that moved to the text, see 16).
      When a project opens, its dissolved pixels fly in from the project names.
-     The ISMANAGE art keeps its own dissolve; the 3 plain screenshots get one made here in the same
-     style (sharp → blocks → rings / dots → spill) until they have their own art.
+     Every screenshot sits in the same fixed box (BOX_W, BOX_RATIO), tilted (data-tilt) and gently bobbing, opens whole and sharp, and after
+     a moment (WAIT) shatters completely (SHATTER), from the left: each tile flies off as a piece (block → ring → dot) and fades.
      Desktop mouse only (the preview is hidden below 1100 px); reduced motion keeps the images.  */
   (() => {
     const box = document.querySelector('.ppreview');
@@ -1058,10 +1036,7 @@
     const ctx = canvas.getContext('2d');
 
     const TILE = 8;      // px per tile
-    const R = 90;        // how far from the cursor tiles react
-    const PUSH = 44;     // how far the closest tiles move
     let W = 0, H = 0, dpr = 1, cur = null, shown = null, startT = 0, raf = 0, last = 0, seq = 0;
-    let mx = -1e4, my = -1e4;
     const cache = new Map();
     const hash = (a, b) => {
       let h = Math.imul((a | 0) + 7919, 374761393) ^ Math.imul((b | 0) + 104729, 668265263);
@@ -1079,98 +1054,78 @@
       cache.clear();
     }
 
-    // A plain screenshot, dissolved like the ISMANAGE art: sharp on the right, then blocks in the
-    // screenshot's own colours, then rings and dots, then a sparse spill toward the project names.
-    function plainDissolve(g, img) {
-      const iw = img.naturalWidth, ih = img.naturalHeight;
-      const bx = Math.round(W * 0.4 / TILE) * TILE, by = Math.round(H * 0.14 / TILE) * TILE;
-      const bw = W - bx, bh = Math.round(H * 0.68 / TILE) * TILE;
-      const shot = document.createElement('canvas');
-      shot.width = Math.round(bw * dpr); shot.height = Math.round(bh * dpr);
-      const sg = shot.getContext('2d');
-      sg.scale(dpr, dpr);
-      sg.beginPath();
-      if (sg.roundRect) sg.roundRect(0, 0, bw, bh, 8); else sg.rect(0, 0, bw, bh);
-      sg.clip();
-      const s = Math.max(bw / iw, bh / ih);
-      sg.drawImage(img, (bw - iw * s) / 2, 0, iw * s, ih * s);
-      const px = sg.getImageData(0, 0, shot.width, shot.height).data;
-      const sample = (x, y) => {               // average colour of one tile of the screenshot
-        let r = 0, gg = 0, b = 0, n = 0;
-        for (let yy = 1; yy < TILE; yy += 3) for (let xx = 1; xx < TILE; xx += 3) {
-          const X = Math.min(shot.width - 1, Math.floor((x + xx) * dpr)), Y = Math.min(shot.height - 1, Math.floor((y + yy) * dpr));
-          const i = (Y * shot.width + X) * 4;
-          if (px[i + 3] < 128) continue;
-          r += px[i]; gg += px[i + 1]; b += px[i + 2]; n++;
-        }
-        return n ? [r / n, gg / n, b / n] : null;
-      };
-      const far = W * 0.16;
-      for (let y = by, row = 0; y < by + bh; y += TILE, row++) {
-        // ragged edge between the sharp screenshot and its pixels
-        const e = Math.round((bx + bw * 0.5 + (hash(row, 3) - 0.5) * 3 * TILE) / TILE) * TILE;
-        g.drawImage(shot, (e - bx) * dpr, (y - by) * dpr, (bx + bw - e) * dpr, TILE * dpr, e, y, bx + bw - e, TILE);
-        for (let x = e - TILE; x >= far; x -= TILE) {
-          const d = (e - x) / (e - far);       // 0 at the edge → 1 far left
-          const inShot = x >= bx;
-          const keep = Math.pow(1 - d, 1.7) * (inShot ? 1 : 0.55);
-          const hv = hash(x / TILE, row);
-          if (hv > keep) continue;
-          const col = inShot ? sample(x - bx, y - by) : null;
-          const pick = hash(row, x / TILE + 11);
-          let c = col ? `rgb(${col[0] | 0},${col[1] | 0},${col[2] | 0})` : '#f4f5f7';
-          if (d < 0.22 && col) {               // blocks in the screenshot's colours
-            g.fillStyle = c; g.fillRect(x, y, TILE - 1, TILE - 1);
-          } else if (d < 0.5) {                // rings and small squares
-            if (pick < 0.22) c = '#7f87ff'; else if (!col || pick > 0.8) c = '#f4f5f7';
-            g.fillStyle = c;
-            if (pick > 0.5) g.fillRect(x + 1, y + 1, TILE - 3, TILE - 3);
-            else { g.strokeStyle = c; g.lineWidth = 1; g.strokeRect(x + 1.5, y + 1.5, TILE - 4, TILE - 4); }
-          } else {                             // dots
-            g.fillStyle = pick < 0.2 ? '#7f87ff' : pick < 0.3 ? '#6a6d75' : '#f4f5f7';
-            const q = pick > 0.7 ? 1.6 : 1.1;
-            g.fillRect(x + TILE / 2 - q, y + TILE / 2 - q, 2 * q, 2 * q);
-          }
-        }
-      }
+    const SHATTER = true;    // false = the preview stays whole and sharp (no shatter)
+    const WAIT = 600;    // ms the full screenshot stays sharp before it starts to shatter
+    const MELT = 1400;   // ms for the break to sweep across the image, left → right
+    const SPARKS = [];   // pieces that broke off: they drift left, turn into rings, then dots, and fade
+
+    // Every screenshot gets the same box: BOX_W of the frame wide, BOX_RATIO wide:high, right-aligned,
+    // vertically centred, on the tile grid. The image fills it (cropped to fit, from the centre).
+    const BOX_W = 0.66, BOX_RATIO = 1.45;
+    function fitRect() {
+      const bw = Math.floor(W * BOX_W / TILE) * TILE, bh = Math.floor(bw / BOX_RATIO / TILE) * TILE;
+      return [Math.floor((W - bw) / TILE - 3) * TILE, Math.round((H - bh) / 2 / TILE) * TILE, bw, bh];   // 3 tiles in from the right: room to tilt
+    }
+    // The screenshot, sharp, with rounded corners, cropped to the box and tilted like a card
+    // dropped on a table: each image has its own angle (data-tilt on the <img>, in degrees).
+    function drawSharp(g, img, [bx, by, bw, bh]) {
+      const iw = img.naturalWidth, ih = img.naturalHeight, s = Math.max(bw / iw, bh / ih);
+      const sw = bw / s, sh = bh / s;
+      const tilt = (parseFloat(img.dataset.tilt) || 0) * Math.PI / 180;
+      g.save();
+      g.translate(bx + bw / 2, by + bh / 2); g.rotate(tilt); g.translate(-(bx + bw / 2), -(by + bh / 2));
+      g.beginPath();
+      if (g.roundRect) g.roundRect(bx, by, bw, bh, 8); else g.rect(bx, by, bw, bh);
+      g.clip();
+      g.drawImage(img, (iw - sw) / 2, (ih - sh) / 2, sw, sh, bx, by, bw, bh);
+      g.restore();
     }
 
-    // Offscreen picture of one preview at canvas resolution, and its tiles
+    // Offscreen picture of one preview at canvas resolution, and its tiles.
+    // Plain screenshots: "sharp" is the full image, "mix" is what is on screen; while it shatters,
+    // tiles are cut out of "mix" one by one and fly off as pieces in their own colour.
     function build(img) {
       if (cache.has(img)) return cache.get(img);
-      const comp = document.createElement('canvas');
-      comp.width = canvas.width; comp.height = canvas.height;
-      const g = comp.getContext('2d');
-      g.scale(dpr, dpr);
-      if (img.classList.contains('ppreview__img--plain')) plainDissolve(g, img);
+      const layer = () => {
+        const c = document.createElement('canvas');
+        c.width = canvas.width; c.height = canvas.height;
+        const g = c.getContext('2d'); g.scale(dpr, dpr);
+        return [c, g];
+      };
+      const plain = img.classList.contains('ppreview__img--plain');
+      const [sharp, sg] = layer();
+      let mix = sharp;
+      if (plain) { drawSharp(sg, img, fitRect()); [mix] = layer(); }
       else {
         const s = Math.min(W / img.naturalWidth, H / img.naturalHeight);
         const dw = img.naturalWidth * s, dh = img.naturalHeight * s;
-        g.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+        sg.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
       }
-      const data = g.getImageData(0, 0, comp.width, comp.height).data;
+      const data = sg.getImageData(0, 0, sharp.width, sharp.height).data;
       const tiles = [];
-      const TD = TILE * dpr;
+      const TD = TILE * dpr, cw = sharp.width, chh = sharp.height;
       for (let ty = 0; ty < H; ty += TILE) {
         for (let tx = 0; tx < W; tx += TILE) {
-          let vis = false;
-          for (let yy = 0; yy < TD && !vis; yy += 2) {
+          let r = 0, g = 0, b = 0, n = 0;
+          for (let yy = 0; yy < TD; yy += 2) {
             for (let xx = 0; xx < TD; xx += 2) {
               const X = Math.floor(tx * dpr + xx), Y = Math.floor(ty * dpr + yy);
-              if (X < comp.width && Y < comp.height && data[(Y * comp.width + X) * 4 + 3] > 16) { vis = true; break; }
+              if (X >= cw || Y >= chh) continue;
+              const k = (Y * cw + X) * 4;
+              if (data[k + 3] > 16) { r += data[k]; g += data[k + 1]; b += data[k + 2]; n++; }
             }
           }
-          if (!vis) continue;
+          if (!n) continue;
           const i = tx / TILE, j = ty / TILE;
           tiles.push({
-            hx: tx, hy: ty, ox: 0, oy: 0, delay: 0,
-            w: 0.55 + 0.9 * hash(i, j),                  // some pixels are more skittish than others
-            a: (hash(j, i) - 0.5) * 1.1,                 // and veer off a little
-            zone: 1 - smooth01(W * 0.5, W * 0.72, tx),   // 1 = dissolved part, 0 = sharp screenshot
+            hx: tx, hy: ty, ox: 0, oy: 0, delay: 0, gone: false,
+            col: `${r / n | 0},${g / n | 0},${b / n | 0}`,
+            zone: plain ? 0 : 1 - smooth01(W * 0.5, W * 0.72, tx),   // 1 = dissolved part, 0 = sharp
+            melt: 0.8 * clamp(tx / W, 0, 1) + 0.2 * hash(i + 41, j),   // when it breaks: left first
           });
         }
       }
-      const entry = { comp, tiles };
+      const entry = { sharp, mix, plain, tiles };
       cache.set(img, entry);
       return entry;
     }
@@ -1184,8 +1139,17 @@
         if (!W || !H) return;                           // preview hidden (narrow window)
         cur = build(img);
         startT = performance.now();
-        for (const t of cur.tiles) {                    // dissolved pixels fly in from the project names
-          const z = 1 - smooth01(W * 0.45, W * 0.7, t.hx);
+        SPARKS.length = 0;
+        if (cur.plain) {                                // start again from the full, sharp screenshot
+          const mg = cur.mix.getContext('2d');
+          mg.setTransform(1, 0, 0, 1, 0, 0);
+          mg.clearRect(0, 0, cur.mix.width, cur.mix.height);
+          mg.drawImage(cur.sharp, 0, 0);
+        }
+        for (const t of cur.tiles) {
+          t.gone = false;
+          if (cur.plain) { t.ox = t.oy = 0; t.delay = 0; continue; }
+          const z = 1 - smooth01(W * 0.45, W * 0.7, t.hx);   // the art's pixels fly in from the project names
           t.ox = -(50 + 170 * hash(t.hx, t.hy + 7)) * z;
           t.oy = (hash(t.hy, t.hx + 3) - 0.5) * 70 * z;
           t.delay = (1 - t.hx / W) * 260;               // the right side first
@@ -1202,52 +1166,77 @@
       last = now;
       if (!cur || !canvas.classList.contains('is-on')) { raf = 0; return; }
       const el = now - startT;
-      const reveal = W * (1 - (1 - Math.pow(1 - clamp(el / 700, 0, 1), 3)));   // sharp part opens right → left
-      const kOut = 1 - Math.pow(1 - 0.24, dt), kBack = 1 - Math.pow(1 - 0.075, dt);
-      const R2 = R * R;
+      const reveal = SHATTER ? W * Math.pow(1 - clamp(el / 700, 0, 1), 3) : 0;   // sharp part opens right → left (off: shows at once)
+      // after a moment the whole screenshot shatters, tile by tile, from the left
+      const melt = cur.plain && SHATTER ? clamp((el - WAIT) / MELT, 0, 1) : 0;
+      const mg = cur.plain ? cur.mix.getContext('2d') : null;
+      const kBack = 1 - Math.pow(1 - 0.075, dt);
       let change = 0;
       const moved = [];
       for (const t of cur.tiles) {
-        let tx = 0, ty = 0;
-        const dx = t.hx + TILE / 2 - mx, dy = t.hy + TILE / 2 - my, d2 = dx * dx + dy * dy;
-        if (d2 < R2) {
-          const d = Math.sqrt(d2) || 1, f = Math.pow(1 - d / R, 2) * PUSH * t.w * (0.3 + 0.7 * t.zone);
-          const c = Math.cos(t.a), sn = Math.sin(t.a), ux = dx / d, uy = dy / d;
-          tx = (ux * c - uy * sn) * f; ty = (ux * sn + uy * c) * f;
+        if (t.gone) continue;
+        if (mg && melt > t.melt) {                      // this tile breaks off: cut it out, it flies away as a piece
+          t.gone = true;
+          const X = t.hx * dpr, Y = t.hy * dpr, S = TILE * dpr;
+          mg.setTransform(1, 0, 0, 1, 0, 0);
+          mg.clearRect(X, Y, S, S);
+          const h1 = hash(t.hx + 5, t.hy), h2 = hash(t.hy, t.hx + 9), h3 = hash(t.hx, t.hy + 13);
+          SPARKS.push({
+            x: t.hx + t.ox, y: t.hy + t.oy,
+            vx: -(0.6 + 3.4 * h1), vy: (h2 - 0.5) * 3.6,   // a wide fan, mostly to the left
+            life: 1, decay: 0.011 + 0.013 * h3,
+            col: h3 < 0.12 ? '127,135,255' : t.col,       // now and then a piece in the accent blue
+          });
+          continue;
         }
-        if (el >= t.delay) {
-          const k = tx || ty ? kOut : kBack;            // out of the way quickly, back slowly
-          const nx = t.ox + (tx - t.ox) * k, ny = t.oy + (ty - t.oy) * k;
+        if (el >= t.delay) {                             // fly-in pixels settle home
+          const nx = t.ox - t.ox * kBack, ny = t.oy - t.oy * kBack;
           change += Math.abs(nx - t.ox) + Math.abs(ny - t.oy);
           t.ox = Math.abs(nx) < 0.05 ? 0 : nx; t.oy = Math.abs(ny) < 0.05 ? 0 : ny;
         }
         if (el < t.delay || Math.abs(t.ox) + Math.abs(t.oy) > 0.2) moved.push(t);
       }
 
+      const pic = cur.mix;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
       ctx.save();
       ctx.beginPath(); ctx.rect(reveal, 0, W - reveal, H); ctx.clip();
-      ctx.drawImage(cur.comp, 0, 0, W, H);
+      if (cur.plain) {                                  // the card is alive: it bobs and rocks a little on its own
+        const [bx, by, bw, bh] = fitRect(), cx = bx + bw / 2, cy = by + bh / 2, ph = (seq % 4) * 1.7;
+        const sec = el / 1000;
+        ctx.translate(cx + Math.sin(sec * 2.1 + ph) * 3, cy + Math.sin(sec * 2.9 + ph) * 4);
+        ctx.rotate((Math.sin(sec * 2.5 + ph) * 0.9) * Math.PI / 180);
+        ctx.translate(-cx, -cy);
+      }
+      ctx.drawImage(pic, 0, 0, W, H);
       ctx.restore();
       for (const t of moved) ctx.clearRect(t.hx, t.hy, TILE, TILE);   // lift moved tiles off the picture…
       for (const t of moved) {                                          // …and draw them where they are now
         if (el < t.delay || (t.zone < 0.5 && t.hx < reveal)) continue;
         ctx.globalAlpha = clamp((el - t.delay) / 220, 0, 1);
-        ctx.drawImage(cur.comp, t.hx * dpr, t.hy * dpr, TILE * dpr, TILE * dpr, t.hx + t.ox, t.hy + t.oy, TILE, TILE);
+        ctx.drawImage(pic, t.hx * dpr, t.hy * dpr, TILE * dpr, TILE * dpr, t.hx + t.ox, t.hy + t.oy, TILE, TILE);
       }
       ctx.globalAlpha = 1;
-      raf = change > 0.5 || el < 1000 ? requestAnimationFrame(frame) : 0;
+
+      // the pieces: a block in the image's colour → a ring → a dot, drifting left and fading
+      for (let n = SPARKS.length - 1; n >= 0; n--) {
+        const p = SPARKS[n];
+        p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= Math.pow(1.01, dt); p.vy *= Math.pow(0.997, dt);
+        p.life -= p.decay * dt;
+        if (p.life <= 0 || p.x < -TILE) { SPARKS.splice(n, 1); continue; }
+        const x = Math.round(p.x / 2) * 2, y = Math.round(p.y / 2) * 2;   // stays on a pixel grid
+        ctx.fillStyle = ctx.strokeStyle = `rgba(${p.col},${Math.min(1, p.life * 1.4).toFixed(3)})`;
+        if (p.life > 0.66) ctx.fillRect(x, y, TILE - 1, TILE - 1);
+        else if (p.life > 0.33) { ctx.lineWidth = 1; ctx.strokeRect(x + 1.5, y + 1.5, TILE - 4, TILE - 4); }
+        else { const q = 1.2; ctx.fillRect(x + TILE / 2 - q, y + TILE / 2 - q, 2 * q, 2 * q); }
+      }
+
+      const busy = cur.plain && SHATTER && (el < WAIT + MELT + 100 || SPARKS.length);
+      raf = change > 0.5 || el < 1000 || busy ? requestAnimationFrame(frame) : 0;
     }
     function wake() { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } }
 
-    projects.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      const r = canvas.getBoundingClientRect();
-      mx = e.clientX - r.left; my = e.clientY - r.top;
-      if (cur && mx > -R && my > -R && mx < W + R && my < H + R) wake();
-    }, { passive: true });
-    projects.addEventListener('pointerleave', () => { mx = my = -1e4; wake(); });
     window.addEventListener('resize', () => { if (shown) { cache.clear(); show(shown); } });
 
     // follow the project list: whichever preview image is switched on
@@ -1533,4 +1522,217 @@
       wake();
     }
   })();
+
+  /* ---------- 15. Pixel edges: alive, and dissolving little by little ----------
+     The edge PNGs (1440 × 96, 12px cells @2x) are redrawn on a canvas cell by cell, so each cell can move.
+     Cells near the boundary stay put (the edge keeps its shape); the further out a cell sits, the more
+     often it comes loose: it drifts away from the boundary in small pixel steps, shrinks and fades, then
+     settles back in. As the boundary rises toward the top of the screen, more cells come loose.
+     Reduced motion: the static PNG stays.                                                            */
+  (() => {
+    const edges = document.querySelectorAll('.edge');
+    if (!edges.length || reduceMotion) return;
+    const SRC = 24, CELL = 12, COLS = 120, ROWS = 8, PAD = 60;   // source tile @2x, CSS cell, grid, room to drift
+    const hash = (a, b, s) => {
+      let h = Math.imul(a + 31 * s, 374761393) ^ Math.imul(b + 17 * s, 668265263);
+      h = Math.imul(h ^ (h >>> 13), 1274126177);
+      return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+    };
+    // per cell: how loose it is (0 at the boundary → 1 at the outer rows), its rhythm, and which way it drifts
+    const cells = [];
+    for (let j = 0; j < ROWS; j++) {
+      const dist = Math.abs(j + 0.5 - ROWS / 2) / (ROWS / 2);      // 0.125 … 0.875
+      for (let i = 0; i < COLS; i++) {
+        cells.push({
+          i, j,
+          loose: clamp((dist - 0.1) * 1.4, 0, 1) + hash(i, j, 1) * 0.08,   // ≈ 0.04 · 0.39 · 0.74 · 1
+          pick: hash(i, j, 2),
+          period: 1.2 + 1.6 * hash(i, j, 3),                         // seconds per loose-and-return cycle
+          phase: hash(i, j, 4),
+          far: 1 + Math.floor(hash(i, j, 5) * 4),                   // 1–4 cells away
+          side: (hash(i, j, 6) - 0.5) * 1.4,
+          dir: j < ROWS / 2 ? -1 : 1,                                // away from the boundary
+        });
+      }
+    }
+    const ease = (t) => t * t * (3 - 2 * t);
+    const snap = (v) => Math.round(v / 3) * 3;                       // move in 3px steps, like pixels
+
+    edges.forEach((el) => {
+      const url = (getComputedStyle(el).backgroundImage.match(/url\(["']?(.*?)["']?\)/) || [])[1];
+      if (!url) return;
+      const img = new Image();
+      img.src = url;
+      const canvas = document.createElement('canvas');
+      canvas.className = 'edge__fx';
+      canvas.setAttribute('aria-hidden', 'true');
+      const ctx = canvas.getContext('2d');
+      let W = 0, dpr = 1, raf = 0, inView = false;
+
+      function size() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = el.clientWidth;
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round((96 + 2 * PAD) * dpr);
+      }
+
+      function frame(now) {
+        const t = now / 1000;
+        // 0 while the boundary is low on the screen → 1 as it reaches the top: more cells come loose
+        const r = el.getBoundingClientRect(), vh = window.innerHeight;
+        const lift = clamp(1 - (r.top + 48) / vh, 0, 1);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, W, 96 + 2 * PAD);
+        const reps = Math.ceil(W / 1440);
+        for (const c of cells) {
+          let dx = 0, dy = 0, s = 1, a = 1;
+          if (c.pick < c.loose * (0.85 + 0.5 * lift)) {
+            const u = (t / c.period + c.phase) % 1;
+            if (u < 0.42) {                                          // drifting off: away, smaller, fainter
+              const k = ease(u / 0.42);
+              dy = snap(c.dir * c.far * CELL * (1 + 0.6 * lift) * k);
+              dx = snap(c.side * CELL * k);
+              s = 1 - 0.55 * k; a = 1 - k;
+            } else if (u < 0.62) {
+              continue;                                              // gone for a moment
+            } else if (u < 0.78) {                                   // settles back into place
+              const k = ease((u - 0.62) / 0.16);
+              s = 0.45 + 0.55 * k; a = k;
+            }
+          }
+          ctx.globalAlpha = a;
+          const d = CELL * s, o = (CELL - d) / 2;
+          for (let n = 0; n < reps; n++) {
+            const x = n * 1440 + c.i * CELL + dx + o;
+            if (x > W) break;
+            ctx.drawImage(img, c.i * SRC, c.j * SRC, SRC, SRC, x, PAD + c.j * CELL + dy + o, d, d);
+          }
+        }
+        ctx.globalAlpha = 1;
+        raf = inView ? requestAnimationFrame(frame) : 0;
+      }
+      const wake = () => { if (!raf && inView) raf = requestAnimationFrame(frame); };
+
+      const go = () => {
+        size();
+        el.appendChild(canvas);
+        el.classList.add('is-live');                                 // the canvas takes over from the PNG
+        new IntersectionObserver((e) => { inView = e[0].isIntersecting; wake(); }, { rootMargin: '100px 0px' }).observe(el);
+        window.addEventListener('resize', size);
+      };
+      if (img.complete && img.naturalWidth) go(); else img.addEventListener('load', go, { once: true });
+    });
+  })();
+
+  /* ---------- 16. Page text: letters scatter from the cursor ----------
+     The effect the preview image used to have: each letter near the cursor is pushed out of the way
+     (veering a little) and floats back on a soft spring; the cursor itself is eased so nothing jumps.
+     All text on the page EXCEPT the project list (it has to stay readable), links and buttons, and decorative / live-updated bits.
+     Letters are grouped by block so only blocks near the cursor are measured. Desktop mouse only.  */
+  (() => {
+    if (reduceMotion || !finePointer.matches) return;
+    const R = 90;            // how far from the cursor letters react
+    const SKIP = '.projects, .rs, .wk-list, a, button, [aria-hidden="true"], [data-local-time], script, style, noscript, canvas';   // links and buttons stay still
+    const BLOCK = 'h1, h2, h3, h4, p, li';
+    const hash = (n) => { let h = Math.imul(n + 7919, 374761393); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+    const blocks = new Map();   // block element → { el, chars, push }
+    let n = 0;
+
+    // Every text node to split (collected first: splitting changes the tree)
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: (t) => (!t.textContent.trim() || t.parentElement.closest(SKIP)) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+
+    for (const node of nodes) {
+      const parent = node.parentElement;
+      const host = parent.closest(BLOCK) || parent;
+      let b = blocks.get(host);
+      if (!b) {
+        const fs = parseFloat(getComputedStyle(host).fontSize) || 16;
+        b = { el: host, chars: [], push: clamp(fs * 0.55, 9, 34), live: false };
+        blocks.set(host, b);
+      }
+      const frag = document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach((part) => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+        const w = document.createElement('span');
+        w.className = 'tx-w';
+        for (const ch of part) {
+          const c = document.createElement('span');
+          c.className = 'tx-c';
+          c.textContent = ch;
+          w.appendChild(c);
+          n++;
+          b.chars.push({ el: c, ox: 0, oy: 0, vx: 0, vy: 0, w: 0.55 + 0.9 * hash(n), a: (hash(n + 999) - 0.5) * 1.1 });
+        }
+        frag.appendChild(w);
+      });
+      parent.replaceChild(frag, node);
+    }
+    const list = [...blocks.values()];
+
+    let mx = -1e4, my = -1e4, sx = -1e4, sy = -1e4, raf = 0, last = 0;
+    const K_OUT = 0.07, K_BACK = 0.035, DAMP = 0.8;   // spring: pull, and how much speed is kept per frame
+    function frame(now) {
+      const dt = last ? Math.min((now - last) / 16.7, 3) : 1;
+      last = now;
+      // the cursor the letters "feel" glides after the real one
+      if (mx < -1e3) { sx = sy = -1e4; }
+      else if (sx < -1e3) { sx = mx; sy = my; }
+      else { const e = 1 - Math.pow(1 - 0.3, dt); sx += (mx - sx) * e; sy += (my - sy) * e; }
+      const damp = Math.pow(DAMP, dt);
+      let change = Math.abs(mx - sx) + Math.abs(my - sy);
+      for (const b of list) {
+        let near = false;
+        if (sx > -1e3) {
+          const r = b.el.getBoundingClientRect();
+          near = r.width > 0 && sx > r.left - R && sx < r.right + R && sy > r.top - R && sy < r.bottom + R;
+        }
+        if (!near && !b.live) continue;
+        b.live = false;
+        for (const t of b.chars) {
+          let tx = 0, ty = 0;
+          if (near) {
+            const r = t.el.getBoundingClientRect();       // includes the current offset: take it back out
+            const dx = r.left + r.width / 2 - t.ox - sx, dy = r.top + r.height / 2 - t.oy - sy;
+            const d2 = dx * dx + dy * dy;
+            if (d2 < R * R) {
+              const d = Math.sqrt(d2) || 1, q = 1 - d / R, f = q * q * (3 - 2 * q) * 0.8 * b.push * t.w;   // soft falloff
+              const c = Math.cos(t.a), sn = Math.sin(t.a), ux = dx / d, uy = dy / d;
+              tx = (ux * c - uy * sn) * f; ty = (ux * sn + uy * c) * f;
+            }
+          }
+          if (!tx && !ty && !t.ox && !t.oy && !t.vx && !t.vy) continue;
+          const k = tx || ty ? K_OUT : K_BACK;           // a little quicker out of the way than back
+          t.vx = (t.vx + (tx - t.ox) * k * dt) * damp;
+          t.vy = (t.vy + (ty - t.oy) * k * dt) * damp;
+          t.ox += t.vx * dt; t.oy += t.vy * dt;
+          const moving = Math.abs(t.vx) + Math.abs(t.vy);
+          change += moving;
+          if (!tx && !ty && moving < 0.01 && Math.abs(t.ox) + Math.abs(t.oy) < 0.1) { t.ox = t.oy = t.vx = t.vy = 0; }
+          else if (moving > 0.01 || (!tx && !ty)) b.live = true;   // resting under a still cursor: let the loop sleep
+          t.el.style.transform = t.ox || t.oy
+            ? `translate3d(${t.ox.toFixed(2)}px,${t.oy.toFixed(2)}px,0) rotate(${(t.ox * 0.3).toFixed(2)}deg)` : '';
+        }
+      }
+      raf = change > 0.02 || list.some((b) => b.live) ? requestAnimationFrame(frame) : 0;
+    }
+    const wake = () => { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } };
+    document.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      mx = e.clientX; my = e.clientY;
+      wake();
+    }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => { mx = my = -1e4; wake(); });
+    window.addEventListener('scroll', () => { if (mx > -1e3) wake(); }, { passive: true });
+  })();
+
+  /* ---------- 17. Resume: Save as PDF ---------- */
+  document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => window.print()));
+
+  /* ---------- 18. Case studies: once the page is up, fetch the remaining sections so menu jumps never land on a blank ---------- */
+  window.addEventListener('load', () => document.querySelectorAll('.cs-sec img[loading="lazy"]').forEach((i) => { i.loading = 'eager'; }));
 })();

@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400&family=Geist+Mono:wght@400;500&family=Inter:wght@400&display=swap">
 
-  <link rel="stylesheet" href="css/style.css?v=13">
-  <script src="js/main.js?v=26" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=28">
+  <script src="js/main.js?v=50" defer></script>
 </head>
 <body>
 
@@ -28,7 +28,7 @@
         <a class="topbar__brand" href="#top"><span>Kim Thu</span> <span class="is-mute">— UXUI Designer</span></a>
         <ul class="topbar__nav">
           <li><a href="#work">Work</a></li>
-          <li><a href="#" data-todo>Resume</a></li>
+          <li><a href="cv.html">Resume</a></li>
           <li><a href="#about">Info</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -160,7 +160,7 @@
                   </div>
                 </div>
 
-                <a class="mono-label fcard__cta link-arrow" href="#" data-todo>Read the case study →</a>
+                <a class="mono-label fcard__cta link-arrow" href="case-ismanage.html">Read the case study →</a>
               </div>
             </div>
 
@@ -195,44 +195,85 @@
       <div class="wrap projects__inner">
         <div class="projects__head">
           <h2 class="projects__title">All projects</h2>
-          <p class="label mono-label projects__label"><span class="label__sq"></span><span>(02) Index — 4 projects · <span class="only-hover">hover to preview</span><span class="only-touch">tap to open</span></span></p>
+          <p class="label mono-label projects__label"><span class="label__sq"></span><span>(02) Index — 7 projects · <span class="only-hover">hover to preview</span><span class="only-touch">tap to open</span></span></p>
         </div>
 
         <div class="plist">
+          <article class="prow" data-preview="obs">
+            <div class="prow__meta">
+              <p class="mono-label">NO/07</p>
+              <p class="mono-s prow__type">B2B · Lab web app</p>
+            </div>
+            <div class="prow__main">
+              <button class="prow__toggle" type="button" aria-expanded="false" aria-controls="prow-1">Organoid Banking System</button>
+              <div class="prow__details" id="prow-1">
+                <div class="prow__details-inner">
+                  <p class="prow__summary">A system where scientists follow complex experiment protocols, split the work across the team and always know where every sample is.</p>
+                  <a class="mono-label prow__link link-arrow" href="case-obs.html">View case study →</a>
+                  <img class="prow__thumb" src="assets/work/cover-obs.jpg" alt="" loading="lazy">
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <div class="plist__divider" role="presentation"></div>
+
           <article class="prow" data-preview="ismanage">
             <div class="prow__meta">
               <p class="mono-label">NO/01</p>
               <p class="mono-s prow__type">B2B · Web app</p>
             </div>
             <div class="prow__main">
-              <button class="prow__toggle" type="button" aria-expanded="false" aria-controls="prow-1">Issue Management</button>
-              <div class="prow__details" id="prow-1">
+              <button class="prow__toggle" type="button" aria-expanded="false" aria-controls="prow-2">Issue Management</button>
+              <div class="prow__details" id="prow-2">
                 <div class="prow__details-inner">
                   <p class="prow__summary">Complaints came in from too many channels. I designed one place to collect, track and resolve them.</p>
-                  <a class="mono-label prow__link link-arrow" href="#" data-todo>View case study →</a>
-                  <img class="prow__thumb" src="assets/img/preview-ismanage.png" alt="" loading="lazy">
+                  <a class="mono-label prow__link link-arrow" href="case-ismanage.html">View case study →</a>
+                  <img class="prow__thumb" src="assets/previews/ismanage.png?v=2" alt="" loading="lazy">
                 </div>
               </div>
             </div>
           </article>
 
-          <article class="prow" data-preview="getgo">
+          <div class="plist__divider" role="presentation"></div>
+
+          <article class="prow" data-preview="odc">
             <div class="prow__meta">
-              <p class="mono-label">NO/02</p>
-              <p class="mono-s prow__type">E-commerce · Web</p>
+              <p class="mono-label">NO/05</p>
+              <p class="mono-s prow__type">Conference · Website</p>
             </div>
             <div class="prow__main">
-              <button class="prow__toggle" type="button" aria-expanded="false" aria-controls="prow-2">GETGO Game Store</button>
-              <div class="prow__details" id="prow-2">
+              <button class="prow__toggle" type="button" aria-expanded="false" aria-controls="prow-3">Organoid Dev Conference</button>
+              <div class="prow__details" id="prow-3">
                 <div class="prow__details-inner">
-                  <!-- Draft summary, taken from case-studies/getgo.md -->
-                  <p class="prow__summary">Players came to buy a game, then got stuck in crowded pages and a long checkout. I redesigned the path from browsing to paying.</p>
-                  <a class="mono-label prow__link link-arrow" href="#" data-todo>View case study →</a>
-                  <img class="prow__thumb" src="assets/previews/getgo.jpg" alt="" loading="lazy">
+                  <p class="prow__summary">Every edition of our company’s yearly science conference in one place – the next event, past highlights, posters and stories.</p>
+                  <a class="mono-label prow__link link-arrow" href="case-odc.html">View case study →</a>
+                  <img class="prow__thumb" src="assets/work/cover-odc.jpg" alt="" loading="lazy">
                 </div>
               </div>
             </div>
           </article>
+
+          <div class="plist__divider" role="presentation"></div>
+
+          <article class="prow" data-preview="afi">
+            <div class="prow__meta">
+              <p class="mono-label">NO/06</p>
+              <p class="mono-s prow__type">Non-profit · Website</p>
+            </div>
+            <div class="prow__main">
+              <button class="prow__toggle" type="button" aria-expanded="false" aria-controls="prow-4">Animal Free Initiative</button>
+              <div class="prow__details" id="prow-4">
+                <div class="prow__details-inner">
+                  <p class="prow__summary">A website that helps people understand animal testing, care about the animals behind it, and act – by donating or saying no to testing.</p>
+                  <a class="mono-label prow__link link-arrow" href="case-afi.html">View case study →</a>
+                  <img class="prow__thumb" src="assets/work/cover-afi.jpg" alt="" loading="lazy">
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <div class="plist__divider" role="presentation"></div>
 
           <article class="prow" data-preview="apsm">
             <div class="prow__meta">
@@ -240,17 +281,18 @@
               <p class="mono-s prow__type">EdTech · Mobile app</p>
             </div>
             <div class="prow__main">
-              <button class="prow__toggle" type="button" aria-expanded="false" aria-controls="prow-3">APSM Learning App</button>
-              <div class="prow__details" id="prow-3">
+              <button class="prow__toggle" type="button" aria-expanded="false" aria-controls="prow-5">APSM Learning App</button>
+              <div class="prow__details" id="prow-5">
                 <div class="prow__details-inner">
-                  <!-- Draft summary, taken from case-studies/apsm.md -->
                   <p class="prow__summary">Students had to ask the training office for results, and course materials were hard to find. In this student project, I put check-in, schedule, materials and results in their pocket.</p>
-                  <a class="mono-label prow__link link-arrow" href="#" data-todo>View case study →</a>
+                  <a class="mono-label prow__link link-arrow" href="case-apsm.html">View case study →</a>
                   <img class="prow__thumb" src="assets/previews/apsm.png" alt="" loading="lazy">
                 </div>
               </div>
             </div>
           </article>
+
+          <div class="plist__divider" role="presentation"></div>
 
           <article class="prow" data-preview="furrywell">
             <div class="prow__meta">
@@ -258,13 +300,31 @@
               <p class="mono-s prow__type">Pet care · IoT<br><span class="sep-m"> · </span>Mobile app</p>
             </div>
             <div class="prow__main">
-              <button class="prow__toggle" type="button" aria-expanded="false" aria-controls="prow-4">FurryWell Pet Care</button>
-              <div class="prow__details" id="prow-4">
+              <button class="prow__toggle" type="button" aria-expanded="false" aria-controls="prow-6">FurryWell Pet Care</button>
+              <div class="prow__details" id="prow-6">
                 <div class="prow__details-inner">
-                  <!-- Draft summary, taken from case-studies/furrywell.md -->
                   <p class="prow__summary">Busy owners can’t watch their pets all day. Our team concept turns smart collar and smart toilet data into clear next steps.</p>
-                  <a class="mono-label prow__link link-arrow" href="#" data-todo>View case study →</a>
+                  <a class="mono-label prow__link link-arrow" href="case-furrywell.html">View case study →</a>
                   <img class="prow__thumb" src="assets/previews/furrywell.png" alt="" loading="lazy">
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <div class="plist__divider" role="presentation"></div>
+
+          <article class="prow" data-preview="getgo">
+            <div class="prow__meta">
+              <p class="mono-label">NO/02</p>
+              <p class="mono-s prow__type">E-commerce · Web</p>
+            </div>
+            <div class="prow__main">
+              <button class="prow__toggle" type="button" aria-expanded="false" aria-controls="prow-7">GETGO Game Store</button>
+              <div class="prow__details" id="prow-7">
+                <div class="prow__details-inner">
+                  <p class="prow__summary">Players came to buy a game, then got stuck in crowded pages and a long checkout. I redesigned the path from browsing to paying.</p>
+                  <a class="mono-label prow__link link-arrow" href="case-getgo.html">View case study →</a>
+                  <img class="prow__thumb" src="assets/previews/getgo.jpg" alt="" loading="lazy">
                 </div>
               </div>
             </div>
@@ -284,10 +344,13 @@
 
           <!-- Desktop preview frame: one image per project, shown on hover -->
           <div class="ppreview" aria-hidden="true">
-            <img class="ppreview__img ppreview__img--dissolve" data-for="ismanage" src="assets/img/preview-ismanage.png" alt="">
-            <img class="ppreview__img ppreview__img--plain" data-for="getgo" src="assets/previews/getgo.jpg" alt="" loading="lazy">
-            <img class="ppreview__img ppreview__img--plain" data-for="apsm" src="assets/previews/apsm.png" alt="" loading="lazy">
-            <img class="ppreview__img ppreview__img--plain" data-for="furrywell" src="assets/previews/furrywell.png" alt="" loading="lazy">
+            <img class="ppreview__img ppreview__img--plain" data-tilt="3" data-for="obs" src="assets/work/cover-obs.jpg" alt="" loading="lazy">
+            <img class="ppreview__img ppreview__img--plain" data-tilt="-3" data-for="odc" src="assets/work/cover-odc.jpg" alt="" loading="lazy">
+            <img class="ppreview__img ppreview__img--plain" data-tilt="2" data-for="afi" src="assets/work/cover-afi.jpg" alt="" loading="lazy">
+            <img class="ppreview__img ppreview__img--plain" data-tilt="-3.5" data-for="ismanage" src="assets/previews/ismanage.png?v=2" alt="" loading="lazy">
+            <img class="ppreview__img ppreview__img--plain" data-tilt="2.5" data-for="getgo" src="assets/previews/getgo.jpg" alt="" loading="lazy">
+            <img class="ppreview__img ppreview__img--plain" data-tilt="-2" data-for="apsm" src="assets/previews/apsm.png" alt="" loading="lazy">
+            <img class="ppreview__img ppreview__img--plain" data-tilt="4" data-for="furrywell" src="assets/previews/furrywell.png" alt="" loading="lazy">
           </div>
         </div>
       </div>
@@ -311,12 +374,10 @@
           <p class="mono-s is-soft">Get in touch</p>
           <div class="footer__links">
             <a href="mailto:phamkimthu1700@gmail.com">phamkimthu1700@gmail.com</a>
-            <a href="tel:+84385971252">+84 385 971 252</a>
+            <a href="tel:+84385971252">0385971252</a>
           </div>
           <div class="footer__buttons">
-            <!-- TODO: link to the resume PDF and LinkedIn profile -->
-            <a class="btn btn--accent mono-label" href="#" data-todo>Resume (PDF) ↗</a>
-            <a class="btn btn--ghost mono-label" href="#" data-todo>LinkedIn ↗</a>
+            <a class="btn btn--accent mono-label" href="cv.html">Resume ↗</a>
           </div>
           <p class="mono-s is-soft">Based in Vietnam · GMT+7<br>Open to remote roles</p>
         </div>
@@ -326,7 +387,7 @@
         <span class="footer__divider" role="presentation"></span>
         <div class="footer__bar mono-s">
           <p class="is-soft">© 2026 Pham Thi Kim Thu</p>
-          <p class="footer__nav"><a href="#work">Work</a> · <a href="#" data-todo>Resume</a> · <a href="#about">Info</a> · <a href="#contact">Contact</a></p>
+          <p class="footer__nav"><a href="#work">Work</a> · <a href="cv.html">Resume</a> · <a href="#about">Info</a> · <a href="#contact">Contact</a></p>
           <a href="#top">Back to top ↑</a>
         </div>
       </div>
