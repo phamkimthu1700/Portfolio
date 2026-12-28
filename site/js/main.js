@@ -1259,7 +1259,7 @@
      Idea from a "motion graphic portfolio" reference: the words drift slowly, each at its own pace,
      so the hero feels alive and has depth. She stays still (17/12/2026); only the blue block on her
      coat floats a little. Each layer floats on two slow sine waves; with a mouse, the layers also lean
-     with the cursor at different depths (the tool tags in front move most). Uses the CSS `translate`
+     with the cursor at different depths. Uses the CSS `translate`
      property, so it adds to any transform a layer already has. Off with reduced motion; idle float only on touch. */
   (() => {
     const hero = document.querySelector('.hero');
@@ -1269,8 +1269,7 @@
       { sel: '.portrait__accent', mx: -10, my: -6, ix: 4, iy: 5, sp: 1.4, ph: 1.3 },
       // the text moves inside its columns: the columns stay put, so the butterfly can still line up with them (→ 11)
       { sel: '.hero__col--left > *', mx: -18, my: -10, ix: 6, iy: 5, sp: 0.8, ph: 2.2 },
-      { sel: '.hero__col--right > :not(.bricks)', mx: -12, my: -7, ix: 5, iy: 6, sp: 0.9, ph: 4.0 },
-      { sel: '.bricks', mx: -20, my: -12, ix: 6, iy: 6, sp: 1.1, ph: 5.1 },
+      { sel: '.hero__col--right > *', mx: -12, my: -7, ix: 5, iy: 6, sp: 0.9, ph: 4.0 },
     ].map((l) => ({ ...l, els: [...hero.querySelectorAll(l.sel)] })).filter((l) => l.els.length);
     if (!LAYERS.length) return;
     LAYERS.forEach((l) => l.els.forEach((el) => { el.style.willChange = 'translate'; }));

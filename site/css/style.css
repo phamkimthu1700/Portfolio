@@ -102,18 +102,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .hero__col .display { margin-top: 20px; }
 .hero__intro { margin-top: 32px; font-size: 18px; line-height: 1.5; letter-spacing: -0.09px; }
 
-/* Tool tags stacked like bricks */
-.bricks { display: flex; flex-direction: column; align-items: flex-start; color: var(--mute); }
-.bricks__row { display: flex; align-items: flex-start; }
-.bricks__row--top { padding-left: 52px; margin-bottom: -1px; }
-.bricks__row--bottom { height: 32px; }
-.brick {
-  display: flex; align-items: center; justify-content: center;
-  width: 104px; height: 28px; padding: 7px 10px;
-  background: var(--paper); border: 1px solid var(--line); white-space: nowrap;
-}
-.bricks__row--bottom .brick + .brick { margin-left: -1px; }
-.brick--tall { width: 141px; height: 32px; }
 
 /* Portrait: hover → scribble drawing (dissolve 400ms ease-out) */
 .portrait { position: relative; width: var(--p); aspect-ratio: 1; }
@@ -141,7 +129,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .hero__col--left .display { white-space: nowrap; }
   .hero__col--right { left: 68.06%; width: min(400px, calc(31.94% - var(--pad))); }
   /* 35px in from the column at 1440; slides left on narrower screens so the stack never runs off the edge */
-  .bricks { margin-top: clamp(48px, 11.18vw, 161px); margin-left: clamp(-40px, calc(35px - (1440px - 100vw) * 0.3), 35px); }
   .portrait { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); z-index: 1; }
 }
 
@@ -152,7 +139,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     margin-top: 72px; position: relative; z-index: 2;
   }
   .hero__col .display { text-wrap: balance; }
-  .bricks { margin-top: 32px; }
   .portrait { width: min(560px, 100%); margin: 40px auto 0; }
 }
 @media (max-width: 699px) {
@@ -163,9 +149,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .hero__col .display { font-size: 36px; }
   .br-d { display: none; }
   .hero__intro { font-size: 17px; }
-  .brick { width: 92px; }
-  .brick--tall { width: 126px; }
-  .bricks__row--top { padding-left: 46px; }
 }
 
 /* =========================================================
