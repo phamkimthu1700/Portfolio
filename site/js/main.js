@@ -18,6 +18,7 @@
    16. Page text (not the project list): letters move out of the cursor's way and drift back
    17. Resume page: "Save as PDF" opens the print dialog
    18. Case studies: load the section images ahead of menu jumps
+   19. Footer butterfly: builds itself, leans to the cursor, bursts into pixels on click
    ========================================================= */
 (() => {
   document.documentElement.classList.add('js');
@@ -76,6 +77,13 @@
 
     function to(y) {
       const dest = clamp(y, 0, maxScroll());
+      // Far away: jump close first, then glide the last stretch (no rushing through every section)
+      const far = dest - window.scrollY, near = window.innerHeight * 0.9;
+      if (Math.abs(far) > window.innerHeight * 2.5) {
+        running = false;
+        window.scrollTo(0, dest - Math.sign(far) * near);
+        current = window.scrollY;
+      }
       if (!enabled) {
         window.scrollTo({ top: dest, behavior: reduceMotion ? 'auto' : 'smooth' });
         return;
@@ -1632,7 +1640,7 @@
   (() => {
     if (reduceMotion || !finePointer.matches) return;
     const R = 90;            // how far from the cursor letters react
-    const SKIP = '.projects, .rs, .wk-list, a, button, [aria-hidden="true"], [data-local-time], script, style, noscript, canvas';   // links and buttons stay still
+    const SKIP = '.projects, .rs, .sw, a, button, [aria-hidden="true"], [data-local-time], script, style, noscript, canvas';   // links and buttons stay still
     const BLOCK = 'h1, h2, h3, h4, p, li';
     const hash = (n) => { let h = Math.imul(n + 7919, 374761393); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
     const blocks = new Map();   // block element → { el, chars, push }
@@ -1728,6 +1736,169 @@
     }, { passive: true });
     document.documentElement.addEventListener('pointerleave', () => { mx = my = -1e4; wake(); });
     window.addEventListener('scroll', () => { if (mx > -1e3) wake(); }, { passive: true });
+  })();
+
+  /* ---------- 19. Footer butterfly: plays with the cursor ----------
+     The PNG sits on a regular 36px grid, so every cell is cut straight out of it and redrawn on a canvas:
+     - first time in view: the cells fly in and build the butterfly; then it flaps slowly and hovers
+     - cursor close: it leans towards the cursor and flaps faster; cells under a moving cursor are pushed
+       aside and spring back
+     - click / tap on it: it bursts into pixels and puts itself back together
+     Reduced motion: the static PNG stays.                                                            */
+  (() => {
+    const img = document.querySelector('.bf--footer');
+    const footer = document.querySelector('.footer');
+    if (!img || !footer || reduceMotion || !('IntersectionObserver' in window)) return;
+    if (img.complete && img.naturalWidth) start(); else img.addEventListener('load', start, { once: true });
+
+    function start() {
+      const GRID = 36, W = img.naturalWidth, H = img.naturalHeight;
+      const COLS = Math.round(W / GRID), ROWS = Math.round(H / GRID);
+      let px;
+      try {
+        const c = document.createElement('canvas'); c.width = W; c.height = H;
+        const g = c.getContext('2d', { willReadFrequently: true });
+        g.drawImage(img, 0, 0);
+        px = g.getImageData(0, 0, W, H).data;
+      } catch (e) { return; }                              // pixels not readable (file://): keep the PNG
+
+      // the body line, in image px: the wings fold around it
+      const HX = 756, HY = 740, NX = 0.973, NY = -0.232, BODY = 44;
+      const cells = [], at = new Map();
+      for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+        let on = false;
+        for (let y = r * GRID + 3; y < (r + 1) * GRID && !on; y += 5)
+          for (let x = c * GRID + 3; x < (c + 1) * GRID; x += 5) if (px[(y * W + x) * 4 + 3] > 40) { on = true; break; }
+        if (!on) continue;
+        const hx = (c + 0.5) * GRID, hy = (r + 0.5) * GRID;
+        const u = (hx - HX) * NX + (hy - HY) * NY;
+        const a = Math.random() * Math.PI * 2, d = 500 + Math.random() * 900;
+        cells.push({ c, r, hx, hy, e: Math.abs(u) > BODY ? u - Math.sign(u) * BODY : 0,
+          x: Math.cos(a) * d, y: Math.sin(a) * d, vx: 0, vy: 0, wait: 6 + Math.random() * 26, k: 0.75 + Math.random() * 0.5 });
+        at.set(c + ',' + r, 1);
+      }
+      if (!cells.length) return;
+      px = null;
+
+      const canvas = document.createElement('canvas');
+      canvas.className = 'bf-play';
+      canvas.setAttribute('aria-hidden', 'true');
+      img.after(canvas);
+      const ctx = canvas.getContext('2d');
+      let k = 1, dpr = 1, padL = 0, padT = 0, cw = 0, ch = 0;
+      let raf = 0, last = 0, seen = false, visible = false;
+      let mx = -1e4, my = -1e4, clientX = null, clientY = null;      // cursor, in image px / on screen
+      let tx = 0, ty = 0, tilt = 0, excite = 0, phase = 0, clock = 0;
+      let stir = 0;                                          // how much the cursor is moving: a still one lets the wings close up
+
+      function layout() {
+        const w = img.offsetWidth; if (!w) return;
+        const host = canvas.offsetParent || footer, hr = host.getBoundingClientRect();
+        k = w / W; dpr = Math.min(window.devicePixelRatio || 1, 2);
+        // room around it for flying cells, never past the sides of the screen
+        const left = hr.left + img.offsetLeft, right = document.documentElement.clientWidth - left - w;
+        padL = clamp(left, 0, 140); padT = 90;
+        cw = w + padL + clamp(right, 0, 140); ch = img.offsetHeight + padT * 2;
+        canvas.style.cssText = `left:${img.offsetLeft - padL}px;top:${img.offsetTop - padT}px;width:${cw}px;height:${ch}px`;
+        canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
+        wake();
+      }
+
+      function locate() {
+        if (clientX === null) { mx = my = -1e4; return; }
+        const r = canvas.getBoundingClientRect();
+        mx = (clientX - r.left - padL) / k; my = (clientY - r.top - padT) / k;
+      }
+      const over = () => {                                   // on (or right next to) a cell
+        const c = Math.floor((mx - tx) / GRID), r = Math.floor((my - ty) / GRID);
+        for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) if (at.has((c + i) + ',' + (r + j))) return true;
+        return false;
+      };
+
+      const R = 190;                                         // reach of the cursor, image px
+      function step(fold) {
+        const dx = mx - HX, dy = my - HY, dist = Math.hypot(dx, dy), near = clamp(1 - dist / 1500, 0, 1);
+        const pull = near > 0 ? Math.min(1, dist / 300) * near : 0;
+        tx += ((dist ? dx / dist : 0) * 80 * pull - tx) * 0.06;
+        ty += ((dist ? dy / dist : 0) * 60 * pull - ty) * 0.06;
+        tilt += (clamp(dx / 900, -1, 1) * 0.13 * near - tilt) * 0.06;
+        excite += (Math.max(near > 0.35 ? (near - 0.35) * 0.9 : 0, 0) - excite) * 0.03;
+        stir *= 0.95;
+        for (const c of cells) {
+          if (c.wait > 0) { c.wait--; continue; }
+          const X = c.hx - NX * c.e * fold + c.x + tx, Y = c.hy - NY * c.e * fold + c.y + ty;
+          const ax = X - mx, ay = Y - my, d = Math.hypot(ax, ay);
+          if (d < R) { const f = (1 - d / R) * 13 * stir * c.k; c.vx += (ax / (d || 1)) * f; c.vy += (ay / (d || 1)) * f; }
+          c.vx = (c.vx - c.x * 0.035 * c.k) * 0.84;
+          c.vy = (c.vy - c.y * 0.035 * c.k) * 0.84;
+          c.x += c.vx; c.y += c.vy;
+        }
+      }
+
+      function draw(fold, bob) {
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const s = k * dpr, cos = Math.cos(tilt) * s, sin = Math.sin(tilt) * s;
+        const ox = (padL + (HX + tx) * k) * dpr, oy = (padT + (HY + ty + bob) * k) * dpr;
+        ctx.setTransform(cos, sin, -sin, cos, ox, oy);      // turns around the body
+        const size = GRID * (1 - fold * 0.25);
+        for (const c of cells) {
+          const away = Math.hypot(c.x, c.y);
+          ctx.globalAlpha = c.wait > 0 ? 0 : clamp(1.15 - away / 900, 0, 1);
+          if (!ctx.globalAlpha) continue;
+          const q = c.e ? size : GRID;
+          ctx.drawImage(img, c.c * GRID, c.r * GRID, GRID, GRID,
+            c.hx - NX * c.e * fold + c.x - HX - q / 2, c.hy - NY * c.e * fold + c.y - HY - q / 2, q, q);
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      function tick(now) {
+        raf = 0;
+        const n = last ? clamp((now - last) / 16.7, 0.2, 3) : 1;
+        last = now;
+        clock += n / 60; phase += n / 60 * (1.7 + excite * 14);
+        const amp = 0.13 + Math.min(excite, 0.6) * 0.75;
+        const fold = amp * (0.5 - 0.5 * Math.cos(phase));     // 0 = wings open
+        locate();
+        for (let i = Math.max(1, Math.round(n)); i > 0; i--) step(fold);
+        draw(fold, Math.sin(clock * 1.3) * 12);
+        if (visible) raf = requestAnimationFrame(tick);
+      }
+      function wake() { if (visible && !raf) { last = 0; raf = requestAnimationFrame(tick); } }
+
+      function burst() {
+        for (const c of cells) {
+          const ax = c.hx + tx - mx, ay = c.hy + ty - my, d = Math.hypot(ax, ay) || 1;
+          const f = (60 + Math.random() * 130) * clamp(1.25 - d / 1500, 0.35, 1), a = Math.atan2(ay, ax) + (Math.random() - 0.5) * 1.1;
+          c.vx += Math.cos(a) * f; c.vy += Math.sin(a) * f;
+        }
+        excite = 1.1;
+      }
+
+      footer.addEventListener('pointermove', (e) => {
+        if (clientX !== null) stir = Math.min(1, stir + Math.hypot(e.clientX - clientX, e.clientY - clientY) / 60);
+        clientX = e.clientX; clientY = e.clientY; locate();
+        footer.style.cursor = over() && !e.target.closest('a, button') ? 'pointer' : '';
+      }, { passive: true });
+      const leave = () => { clientX = null; footer.style.cursor = ''; };
+      footer.addEventListener('pointerleave', leave);
+      footer.addEventListener('pointercancel', leave);
+      footer.addEventListener('click', (e) => {
+        if (e.target.closest('a, button')) return;
+        clientX = e.clientX; clientY = e.clientY; locate();
+        if (over()) burst();
+        if (e.pointerType === 'touch') leave();
+      });
+
+      img.classList.add('is-flying');                        // the canvas takes over
+      layout();
+      new IntersectionObserver(([en]) => {
+        visible = en.isIntersecting && (seen || en.intersectionRatio >= 0.3);
+        if (visible) { seen = true; wake(); }
+      }, { threshold: [0, 0.3] }).observe(img);
+      new ResizeObserver(layout).observe(footer);
+    }
   })();
 
   /* ---------- 17. Resume: Save as PDF ---------- */

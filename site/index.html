@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kim Thu — UXUI Designer</title>
-  <meta name="description" content="UXUI Designer for web and app: research, user flows, UI and design systems. Based in Vietnam (GMT+7), open to remote roles.">
+  <meta name="description" content="UXUI Designer for web and app: research, user flows, UI and design systems. Based in Vietnam (GMT+7).">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%232f3cff'/%3E%3C/svg%3E">
 
   <!-- Fonts: Geist, Geist Mono, Inter — all SIL Open Font License -->
@@ -12,8 +12,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400&family=Geist+Mono:wght@400;500&family=Inter:wght@400&display=swap">
 
-  <link rel="stylesheet" href="css/style.css?v=28">
-  <script src="js/main.js?v=50" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=31">
+  <link rel="stylesheet" href="css/work.css?v=2">
+  <script src="js/main.js?v=54" defer></script>
+  <script src="js/work.js?v=1" defer></script>
 </head>
 <body>
 
@@ -27,7 +29,7 @@
       <nav class="topbar mono-label" aria-label="Main">
         <a class="topbar__brand" href="#top"><span>Kim Thu</span> <span class="is-mute">— UXUI Designer</span></a>
         <ul class="topbar__nav">
-          <li><a href="#work">Work</a></li>
+          <li><a href="work.html">Work</a></li>
           <li><a href="cv.html">Resume</a></li>
           <li><a href="#about">Info</a></li>
           <li><a href="#contact">Contact</a></li>
@@ -44,7 +46,7 @@
         <div class="hero__col hero__col--right">
           <p class="hero__label mono-label"><span class="hero__marker"></span>(02) What I do</p>
           <p class="display">Let me <br class="br-d"><span class="is-accent">untangle</span> <br class="br-d">yours.</p>
-          <p class="hero__intro">UXUI Designer for web and app: research, user flows, UI and design systems. Based in Vietnam (GMT+7), open to remote roles.</p>
+          <p class="hero__intro">UXUI Designer for web and app: research, user flows, UI and design systems. Based in Vietnam (GMT+7).</p>
           <ul class="bricks mono-s" aria-label="Tools">
             <li class="bricks__row bricks__row--top"><span class="brick">Figma</span></li>
             <li class="bricks__row bricks__row--bottom">
@@ -80,16 +82,12 @@
     <div class="about-stage">
     <section class="about" id="about">
       <div class="wrap about__inner">
-        <p class="label mono-label"><span class="label__sq"></span>(00) About — UXUI Designer, remote</p>
+        <p class="label mono-label"><span class="label__sq"></span>(00) About — UXUI Designer</p>
 
         <div class="chips mono-s">
           <div class="chip">
             <img src="assets/icons/clock.svg" alt="" width="28" height="28">
             <p>Vietnam · GMT+7<br><span data-local-time>09:41</span> local time</p>
-          </div>
-          <div class="chip">
-            <img src="assets/icons/status.svg" alt="" width="28" height="28">
-            <p>Open to<br>remote roles</p>
           </div>
         </div>
 
@@ -104,267 +102,115 @@
     </div><!-- /.about-stage -->
     </div><!-- /.about-pin -->
 
-    <!-- ============ (01) FEATURED CASE STUDY — SCAN LINE ============ -->
-    <section class="work" id="work">
-      <!-- Scroll-driven scan line (idea: the "comparison section" pin, scrunch.com):
-           the stage pins while you scroll and the card slides right → left across a fixed line.
-           Right of the line = raw incoming brief, left of it = the finished case. -->
-      <div class="work__pin">
-      <div class="work__stage">
-      <div class="wrap work__head">
-        <div class="work__titleblock">
-          <p class="label mono-label"><span class="label__sq"></span>(01) Featured case study — Issue Management</p>
-          <h2 class="work__title">Issues handled.<br>Users stayed.</h2>
-        </div>
-        <p class="work__how">Requests came in from everywhere, then went quiet. <br class="br-d">I gave every issue one shared status, and people kept using it.</p>
-      </div>
-
-      <div class="wrap fcard-wrap">
-        <article class="fcard">
-          <div class="fcard__body">
-            <!-- Finished side (clipped at the scan line) -->
-            <div class="fcard__finished fcard__layer">
-              <div class="fcard__strip">
-                <img src="assets/img/featured-strip-sharp.jpg" alt="Issue Management dashboard: a greeting, a progress gauge and issue counts by status" width="2624" height="560">
-              </div>
-              <div class="fcard__text">
-                <div class="fcard__row">
-                  <div class="fcard__titleblock">
-                    <p class="mono-label fcard__meta">01 · Product design · B2B web app · 7 weeks</p>
-                    <h3 class="fcard__title">Issue Management System</h3>
-                  </div>
-                  <p class="fcard__problem">Issues came in by email, chat and paper. No one could see their status, so people asked again and duplicates piled up.</p>
-                </div>
-
-                <div class="fcard__row">
-                  <div class="fcard__changed">
-                    <p class="mono-label fcard__kicker fcard__kicker--dim">What I changed</p>
-                    <p>→&nbsp; One queue, sorted by status</p>
-                    <p>→&nbsp; One progress bar both sides can read</p>
-                    <p>→&nbsp; The requester confirms when it’s solved</p>
-                  </div>
-                  <div class="fcard__outcome">
-                    <p class="mono-label fcard__kicker fcard__kicker--accent">Outcome</p>
-                    <p class="fcard__outcome-text">More people started using it, and usage stayed steady.</p>
-                    <!-- TODO: replace [+X%] / [X%] with real numbers -->
-                    <div class="stats">
-                      <div class="stat">
-                        <p class="stat__num">[+X%]</p>
-                        <p class="mono-s stat__label">active users<br>since launch</p>
-                      </div>
-                      <div class="stat">
-                        <p class="stat__num">[X%]</p>
-                        <p class="mono-s stat__label">still active<br>every month</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <a class="mono-label fcard__cta link-arrow" href="case-ismanage.html">Read the case study →</a>
-              </div>
-            </div>
-
-            <!-- Raw side: the incoming brief (clipped from the scan line) -->
-            <div class="fcard__raw fcard__layer" aria-hidden="true">
-              <span class="fcard__raw-card"></span>
-              <img class="fcard__dots" src="assets/img/featured-strip-dots.png" alt="" width="2624" height="560">
-              <span class="fcard__raw-screen"></span>
-              <p class="fcard__brief fcard__brief--1">brief: issues arrive by email, chat and paper · nobody can see the status · people ask again · duplicates pile up</p>
-              <p class="fcard__brief fcard__brief--2">users: requesters + admins · need: one shared status for every issue, readable by both sides</p>
-              <p class="mono-s fcard__status">status: incoming →</p>
-              <p class="mono-s fcard__more">···</p>
-            </div>
-
-            <!-- Live layer at the line: the screen breaks into cells + dots spill across (js/main.js → scan) -->
-            <canvas class="fcard__fx" aria-hidden="true"></canvas>
-            <span class="fcard__line" aria-hidden="true"></span>
-            <div class="fcard__tags" aria-hidden="true">
-              <span class="mono-s fcard__side fcard__side--left">← shipped</span>
-              <span class="mono-label fcard__pill">complex → obvious</span>
-              <span class="mono-s fcard__side fcard__side--right">incoming brief →</span>
-            </div>
+    <!-- ============ (01) SELECTED WORK — same section as work.html (css/work.css, js/work.js) ============
+         Stands in for the featured case study + hover list until there is a project to highlight.
+         The old two sections are in git: commit fc1e5b9, site/index.html. -->
+    <section class="sw" id="projects" data-view="motion">
+      <div class="sw__head">
+        <div class="wrap">
+          <div>
+            <p class="label mono-label"><span class="label__sq"></span>(01) Featured projects</p>
+            <h2>Selected work</h2>
           </div>
-        </article>
-      </div>
-      </div><!-- /.work__stage -->
-      </div><!-- /.work__pin -->
-    </section>
-
-    <!-- ============ (02) ALL PROJECTS — HOVER LIST ============ -->
-    <section class="projects" id="projects">
-      <div class="wrap projects__inner">
-        <div class="projects__head">
-          <h2 class="projects__title">All projects</h2>
-          <p class="label mono-label projects__label"><span class="label__sq"></span><span>(02) Index — 7 projects · <span class="only-hover">hover to preview</span><span class="only-touch">tap to open</span></span></p>
+          <div class="sw__toggle mono-label" role="group" aria-label="Choose a view">
+            <button class="mono-label" type="button" data-to="motion" aria-pressed="true"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0 7h3v5H0zM4.500 3.500h3V9h-3zM9 0h3v5H9z"/></svg>Motion</button>
+            <button class="mono-label" type="button" data-to="list" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0 1h12v2H0zM0 5h12v2H0zM0 9h12v2H0z"/></svg>List</button>
+          </div>
         </div>
+      </div>
 
-        <div class="plist">
-          <article class="prow" data-preview="obs">
-            <div class="prow__meta">
-              <p class="mono-label">NO/07</p>
-              <p class="mono-s prow__type">B2B · Lab web app</p>
-            </div>
-            <div class="prow__main">
-              <button class="prow__toggle" type="button" aria-expanded="false" aria-controls="prow-1">Organoid Banking System</button>
-              <div class="prow__details" id="prow-1">
-                <div class="prow__details-inner">
-                  <p class="prow__summary">A system where scientists follow complex experiment protocols, split the work across the team and always know where every sample is.</p>
-                  <a class="mono-label prow__link link-arrow" href="case-obs.html">View case study →</a>
-                  <img class="prow__thumb" src="assets/work/cover-obs.jpg" alt="" loading="lazy">
-                </div>
-              </div>
-            </div>
-          </article>
+      <div class="sw__pin">
+        <div class="sw__stage">
+          <canvas class="sw__px" aria-hidden="true"></canvas>
+          <nav class="sw__index" aria-label="Projects"><ul class="wrap"><li><button class="mono-s" type="button" aria-label="Organoid Banking System">01<span class="n"> OBS</span></button></li><li><button class="mono-s" type="button" aria-label="Issue Management System">02<span class="n"> Issue</span></button></li><li><button class="mono-s" type="button" aria-label="Organoid Developer Conference">03<span class="n"> ODC</span></button></li><li><button class="mono-s" type="button" aria-label="Animal Free Initiative">04<span class="n"> AFI</span></button></li><li><button class="mono-s" type="button" aria-label="APSM Learning App">05<span class="n"> APSM</span></button></li><li><button class="mono-s" type="button" aria-label="FurryWell Pet Care">06<span class="n"> FurryWell</span></button></li><li><button class="mono-s" type="button" aria-label="GETGO Game Store">07<span class="n"> GETGO</span></button></li></ul></nav>
+        </div>
+      </div>
 
-          <div class="plist__divider" role="presentation"></div>
-
-          <article class="prow" data-preview="ismanage">
-            <div class="prow__meta">
-              <p class="mono-label">NO/01</p>
-              <p class="mono-s prow__type">B2B · Web app</p>
-            </div>
-            <div class="prow__main">
-              <button class="prow__toggle" type="button" aria-expanded="false" aria-controls="prow-2">Issue Management</button>
-              <div class="prow__details" id="prow-2">
-                <div class="prow__details-inner">
-                  <p class="prow__summary">Complaints came in from too many channels. I designed one place to collect, track and resolve them.</p>
-                  <a class="mono-label prow__link link-arrow" href="case-ismanage.html">View case study →</a>
-                  <img class="prow__thumb" src="assets/previews/ismanage.png?v=2" alt="" loading="lazy">
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <div class="plist__divider" role="presentation"></div>
-
-          <article class="prow" data-preview="odc">
-            <div class="prow__meta">
-              <p class="mono-label">NO/05</p>
-              <p class="mono-s prow__type">Conference · Website</p>
-            </div>
-            <div class="prow__main">
-              <button class="prow__toggle" type="button" aria-expanded="false" aria-controls="prow-3">Organoid Dev Conference</button>
-              <div class="prow__details" id="prow-3">
-                <div class="prow__details-inner">
-                  <p class="prow__summary">Every edition of our company’s yearly science conference in one place – the next event, past highlights, posters and stories.</p>
-                  <a class="mono-label prow__link link-arrow" href="case-odc.html">View case study →</a>
-                  <img class="prow__thumb" src="assets/work/cover-odc.jpg" alt="" loading="lazy">
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <div class="plist__divider" role="presentation"></div>
-
-          <article class="prow" data-preview="afi">
-            <div class="prow__meta">
-              <p class="mono-label">NO/06</p>
-              <p class="mono-s prow__type">Non-profit · Website</p>
-            </div>
-            <div class="prow__main">
-              <button class="prow__toggle" type="button" aria-expanded="false" aria-controls="prow-4">Animal Free Initiative</button>
-              <div class="prow__details" id="prow-4">
-                <div class="prow__details-inner">
-                  <p class="prow__summary">A website that helps people understand animal testing, care about the animals behind it, and act – by donating or saying no to testing.</p>
-                  <a class="mono-label prow__link link-arrow" href="case-afi.html">View case study →</a>
-                  <img class="prow__thumb" src="assets/work/cover-afi.jpg" alt="" loading="lazy">
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <div class="plist__divider" role="presentation"></div>
-
-          <article class="prow" data-preview="apsm">
-            <div class="prow__meta">
-              <p class="mono-label">NO/03</p>
-              <p class="mono-s prow__type">EdTech · Mobile app</p>
-            </div>
-            <div class="prow__main">
-              <button class="prow__toggle" type="button" aria-expanded="false" aria-controls="prow-5">APSM Learning App</button>
-              <div class="prow__details" id="prow-5">
-                <div class="prow__details-inner">
-                  <p class="prow__summary">Students had to ask the training office for results, and course materials were hard to find. In this student project, I put check-in, schedule, materials and results in their pocket.</p>
-                  <a class="mono-label prow__link link-arrow" href="case-apsm.html">View case study →</a>
-                  <img class="prow__thumb" src="assets/previews/apsm.png" alt="" loading="lazy">
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <div class="plist__divider" role="presentation"></div>
-
-          <article class="prow" data-preview="furrywell">
-            <div class="prow__meta">
-              <p class="mono-label">NO/04</p>
-              <p class="mono-s prow__type">Pet care · IoT<br><span class="sep-m"> · </span>Mobile app</p>
-            </div>
-            <div class="prow__main">
-              <button class="prow__toggle" type="button" aria-expanded="false" aria-controls="prow-6">FurryWell Pet Care</button>
-              <div class="prow__details" id="prow-6">
-                <div class="prow__details-inner">
-                  <p class="prow__summary">Busy owners can’t watch their pets all day. Our team concept turns smart collar and smart toilet data into clear next steps.</p>
-                  <a class="mono-label prow__link link-arrow" href="case-furrywell.html">View case study →</a>
-                  <img class="prow__thumb" src="assets/previews/furrywell.png" alt="" loading="lazy">
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <div class="plist__divider" role="presentation"></div>
-
-          <article class="prow" data-preview="getgo">
-            <div class="prow__meta">
-              <p class="mono-label">NO/02</p>
-              <p class="mono-s prow__type">E-commerce · Web</p>
-            </div>
-            <div class="prow__main">
-              <button class="prow__toggle" type="button" aria-expanded="false" aria-controls="prow-7">GETGO Game Store</button>
-              <div class="prow__details" id="prow-7">
-                <div class="prow__details-inner">
-                  <p class="prow__summary">Players came to buy a game, then got stuck in crowded pages and a long checkout. I redesigned the path from browsing to paying.</p>
-                  <a class="mono-label prow__link link-arrow" href="case-getgo.html">View case study →</a>
-                  <img class="prow__thumb" src="assets/previews/getgo.jpg" alt="" loading="lazy">
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <div class="plist__divider" role="presentation"></div>
-
-          <a class="prow prow--archive" href="#" data-todo>
-            <div class="prow__meta">
-              <p class="mono-label">Archive</p>
-              <p class="mono-s prow__type">Graphic design<br><span class="sep-m"> · </span>2019–2022</p>
-            </div>
-            <div class="prow__main">
-              <span class="prow__toggle">Archive ↗</span>
+      <div class="sw__list">
+        <div class="wrap">
+          <a class="lr" href="case-obs.html">
+            <div class="lr__in">
+              <span class="lr__no mono-label">NO/07</span>
+              <h3>Organoid Banking System</h3>
+              <span class="lr__type mono-s">B2B · Lab web app</span>
+              <span class="lr__arrow" aria-hidden="true">→</span>
+              <div class="lr__more"><p>A system where scientists follow complex experiment protocols, split the work across the team and always know where every sample is.</p></div>
+              <img class="lr__thumb" src="assets/work/cover-obs.jpg" alt="" width="1280" height="800" loading="lazy">
             </div>
           </a>
-
-          <!-- Desktop preview frame: one image per project, shown on hover -->
-          <div class="ppreview" aria-hidden="true">
-            <img class="ppreview__img ppreview__img--plain" data-tilt="3" data-for="obs" src="assets/work/cover-obs.jpg" alt="" loading="lazy">
-            <img class="ppreview__img ppreview__img--plain" data-tilt="-3" data-for="odc" src="assets/work/cover-odc.jpg" alt="" loading="lazy">
-            <img class="ppreview__img ppreview__img--plain" data-tilt="2" data-for="afi" src="assets/work/cover-afi.jpg" alt="" loading="lazy">
-            <img class="ppreview__img ppreview__img--plain" data-tilt="-3.5" data-for="ismanage" src="assets/previews/ismanage.png?v=2" alt="" loading="lazy">
-            <img class="ppreview__img ppreview__img--plain" data-tilt="2.5" data-for="getgo" src="assets/previews/getgo.jpg" alt="" loading="lazy">
-            <img class="ppreview__img ppreview__img--plain" data-tilt="-2" data-for="apsm" src="assets/previews/apsm.png" alt="" loading="lazy">
-            <img class="ppreview__img ppreview__img--plain" data-tilt="4" data-for="furrywell" src="assets/previews/furrywell.png" alt="" loading="lazy">
-          </div>
+          <a class="lr" href="case-ismanage.html">
+            <div class="lr__in">
+              <span class="lr__no mono-label">NO/01</span>
+              <h3>Issue Management System</h3>
+              <span class="lr__type mono-s">B2B · Web app</span>
+              <span class="lr__arrow" aria-hidden="true">→</span>
+              <div class="lr__more"><p>Complaints came in from too many channels. I designed one place to collect, track and resolve them.</p></div>
+              <img class="lr__thumb" src="assets/work/cover-ismanage.jpg" alt="" width="1280" height="800" loading="lazy">
+            </div>
+          </a>
+          <a class="lr" href="case-odc.html">
+            <div class="lr__in">
+              <span class="lr__no mono-label">NO/05</span>
+              <h3>Organoid Developer Conference</h3>
+              <span class="lr__type mono-s">Conference · Website</span>
+              <span class="lr__arrow" aria-hidden="true">→</span>
+              <div class="lr__more"><p>Every edition of our company’s yearly science conference in one place – the next event, past highlights, posters and stories.</p></div>
+              <img class="lr__thumb" src="assets/work/cover-odc.jpg" alt="" width="1280" height="800" loading="lazy">
+            </div>
+          </a>
+          <a class="lr" href="case-afi.html">
+            <div class="lr__in">
+              <span class="lr__no mono-label">NO/06</span>
+              <h3>Animal Free Initiative</h3>
+              <span class="lr__type mono-s">Non-profit · Website</span>
+              <span class="lr__arrow" aria-hidden="true">→</span>
+              <div class="lr__more"><p>A website that helps people understand animal testing, care about the animals behind it, and act – by donating or saying no to testing.</p></div>
+              <img class="lr__thumb" src="assets/work/cover-afi.jpg" alt="" width="1280" height="800" loading="lazy">
+            </div>
+          </a>
+          <a class="lr" href="case-apsm.html">
+            <div class="lr__in">
+              <span class="lr__no mono-label">NO/03</span>
+              <h3>APSM Learning App</h3>
+              <span class="lr__type mono-s">EdTech · Mobile app</span>
+              <span class="lr__arrow" aria-hidden="true">→</span>
+              <div class="lr__more"><p>Check-in, schedule, course materials and results in one app, so students no longer ask the training office. A student project.</p></div>
+              <img class="lr__thumb" src="assets/work/cover-apsm.jpg" alt="" width="1280" height="800" loading="lazy">
+            </div>
+          </a>
+          <a class="lr" href="case-furrywell.html">
+            <div class="lr__in">
+              <span class="lr__no mono-label">NO/04</span>
+              <h3>FurryWell Pet Care</h3>
+              <span class="lr__type mono-s">Pet care · IoT · Mobile app</span>
+              <span class="lr__arrow" aria-hidden="true">→</span>
+              <div class="lr__more"><p>Busy owners can’t watch their pets all day. Our team concept turns smart collar and smart toilet data into clear next steps.</p></div>
+              <img class="lr__thumb" src="assets/work/cover-furrywell.jpg" alt="" width="1280" height="800" loading="lazy">
+            </div>
+          </a>
+          <a class="lr" href="case-getgo.html">
+            <div class="lr__in">
+              <span class="lr__no mono-label">NO/02</span>
+              <h3>GETGO Game Store</h3>
+              <span class="lr__type mono-s">E-commerce · Web</span>
+              <span class="lr__arrow" aria-hidden="true">→</span>
+              <div class="lr__more"><p>Players came to buy a game, then got stuck in crowded pages and a long checkout. I redesigned the path from browsing to paying.</p></div>
+              <img class="lr__thumb" src="assets/work/cover-getgo.jpg" alt="" width="1280" height="800" loading="lazy">
+            </div>
+          </a>
         </div>
       </div>
+      <div class="sw__float" aria-hidden="true"><div></div><div class="fr" style="box-shadow:none"><b></b><b></b><b></b><b></b></div></div>
+      <div class="sw__cursor mono-label" aria-hidden="true">View case study →</div>
     </section>
   </main>
 
-  <!-- ============ (03) CONTACT — FOOTER ============ -->
+  <!-- ============ (02) CONTACT — FOOTER ============ -->
   <footer class="footer" id="contact">
-    <!-- Pixel edge on the All projects → Footer boundary (Figma "Edge dissolve — All projects → Footer") -->
-    <div class="edge edge--footer" aria-hidden="true"></div>
     <div class="wrap footer__inner">
       <div class="footer__top">
         <div class="footer__cta">
-          <p class="label mono-label"><span class="label__sq"></span>(03) Contact</p>
+          <p class="label mono-label"><span class="label__sq"></span>(02) Contact</p>
           <h2 class="footer__headline">Got a complex <br>product? Let’s make it <br><span class="is-accent">obvious.</span></h2>
         </div>
 
@@ -379,7 +225,7 @@
           <div class="footer__buttons">
             <a class="btn btn--accent mono-label" href="cv.html">Resume ↗</a>
           </div>
-          <p class="mono-s is-soft">Based in Vietnam · GMT+7<br>Open to remote roles</p>
+          <p class="mono-s is-soft">Based in Vietnam · GMT+7</p>
         </div>
       </div>
 
@@ -387,7 +233,7 @@
         <span class="footer__divider" role="presentation"></span>
         <div class="footer__bar mono-s">
           <p class="is-soft">© 2026 Pham Thi Kim Thu</p>
-          <p class="footer__nav"><a href="#work">Work</a> · <a href="cv.html">Resume</a> · <a href="#about">Info</a> · <a href="#contact">Contact</a></p>
+          <p class="footer__nav"><a href="work.html">Work</a> · <a href="cv.html">Resume</a> · <a href="#about">Info</a> · <a href="#contact">Contact</a></p>
           <a href="#top">Back to top ↑</a>
         </div>
       </div>

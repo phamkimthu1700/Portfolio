@@ -158,7 +158,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @media (max-width: 699px) {
   .topbar { flex-wrap: wrap; row-gap: 14px; }
   .topbar__meta { display: none; }
-  .topbar__nav { width: 100%; gap: 22px; }
+  .topbar__nav { order: 1; width: 100%; gap: 22px; }
   .hero__cols { grid-template-columns: 1fr; gap: 48px; margin-top: 56px; }
   .hero__col .display { font-size: 36px; }
   .br-d { display: none; }
@@ -501,6 +501,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .btn--ghost { border: 1px solid var(--ink); }
 .btn--ghost:hover { background: var(--ink); color: var(--paper); }
 
+.bf-play { position: absolute; pointer-events: none; max-width: none; }  /* js/main.js → 19 */
 .bf--footer { position: absolute; left: 40.42%; top: 22px; width: min(528px, 36.67vw); }
 
 .footer__bottom { display: flex; flex-direction: column; gap: 20px; }
@@ -537,7 +538,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
    RESUME PAGE (cv.html) — Figma "PhamThiKimThu_UXUI Designer_CV_A4" (595 × 842)
    Every size is a multiple of --u, one Figma px. On paper 1u = 1pt, so print is exactly one A4 page.
    ========================================================= */
-.topbar__nav a[aria-current="page"] { color: var(--accent); }
+.topbar__nav a[aria-current] { color: var(--accent); }
+.topbar__action { transition: color 0.2s; }
+.topbar__action:hover { color: var(--accent); }
 .rs { --u: 1.8px; background: #fff; overflow-x: clip; }
 .rs-in { position: relative; width: calc(595 * var(--u)); margin-inline: auto; padding-inline: calc(36 * var(--u)); }
 .rs-top { background: #fff; }
@@ -599,15 +602,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .rs-edu .rs-label + p { margin-top: calc(2 * var(--u)); }
 .rs-edu .rs-label:not(:first-child) { margin-top: calc(9 * var(--u)); }
 
-.mini-footer { background: var(--paper); }
-.mini-footer .footer__bar { padding-block: 28px; }
 
 @media screen and (max-width: 1099px) and (min-width: 860px) { .rs { --u: calc(100vw / 595); } }
 /* Phones and small tablets: one column, text at reading size */
 @media screen and (max-width: 859px) {
   .rs { --u: 1.75px; }
   .rs-in { width: 100%; max-width: 620px; padding-inline: 20px; }
-  .rs-top .topbar { flex-wrap: wrap; row-gap: 12px; }
   .rs-hero { height: auto; padding-top: 28px; padding-bottom: 48px; }
   .rs-hero__text, .rs-profile { width: auto; }
   .rs-name { font-size: clamp(38px, 11.4vw, 60px); line-height: 1.06; }
@@ -630,7 +630,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   @page { size: A4; margin: 0; }
   .cv-page { background: var(--ink); } /* fills the last fraction of a point under the dark band */
   .cv-page * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .cv-page .rs-top, .cv-page .mini-footer { display: none !important; }
+  .cv-page .rs-top, .cv-page .footer { display: none !important; }
   .rs { --u: 1pt; width: 100%; height: 841pt; overflow: hidden; }
   .rs-dark { min-height: 239pt; }
   .rs-art__block { right: 0; }
@@ -644,7 +644,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: url("../assets/img/tile-dot.png") 0 0 / 12px 12px repeat; opacity: 0.1;
 }
-.topbar__right { display: flex; align-items: center; gap: 24px; }
 .wk-intro__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 80px; padding-block: 112px 136px; }
 .wk-title { margin-top: 36px; font-weight: 300; font-size: clamp(40px, 4.444vw, 64px); line-height: 1; letter-spacing: -0.025em; }
 .wk-lead { margin-top: 28px; font-size: 18px; line-height: 1.5; letter-spacing: -0.09px; }
@@ -654,32 +653,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .wk-skills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
 .wk-skills li { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; min-height: 108px; padding: 20px 16px; border: 1px solid var(--line); }
 .wk-skills img { width: 28px; height: 28px; }
-.wk-list { position: relative; background: var(--ink); color: var(--paper); padding-block: 136px 144px; }
-.wk-list .label__sq { background: var(--accent-on-dark); }
-.wk-list__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
-.wk-list__title { margin-top: 28px; font-weight: 300; font-size: clamp(40px, 3.889vw, 56px); line-height: 1; letter-spacing: -0.02em; }
-.wk-list__resume { color: var(--accent-on-dark); text-decoration: underline; text-underline-offset: 3px; }
-.wk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 72px 80px; margin-top: 68px; }
-.wk-card { display: block; }
-.wk-card__cover { overflow: hidden; aspect-ratio: 640 / 400; border: 1px solid rgba(244, 245, 247, 0.16); }
-.wk-card__cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease-out); }
-.wk-card:hover .wk-card__cover img { transform: scale(1.03); }
-.wk-card__meta, .wk-card__link { color: var(--accent-on-dark); }
-.wk-card__meta { margin-top: 24px; }
-.wk-card h3 { margin-top: 12px; font-weight: 400; font-size: 26px; line-height: 1.15; letter-spacing: -0.01em; }
-.wk-card__text { margin-top: 10px; font-size: 15px; line-height: 1.55; color: var(--line); }
-.wk-card__link { margin-top: 12px; }
 @media (max-width: 1099px) {
   .wk-intro__cols { grid-template-columns: 1fr; gap: 56px; padding-block: 72px 88px; }
-  .wk-list { padding-block: 88px; }
-  .wk-grid { gap: 56px 32px; }
 }
 @media (max-width: 699px) {
-  .topbar--split { flex-wrap: nowrap; }
-  .topbar--split .topbar__nav { width: auto; }
   .wk-skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .wk-list__head { flex-direction: column; align-items: flex-start; }
-  .wk-grid { grid-template-columns: 1fr; margin-top: 48px; }
 }
 
 /* =========================================================

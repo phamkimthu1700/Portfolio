@@ -11,19 +11,22 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&family=Inter:wght@400&display=swap">
 
-  <link rel="stylesheet" href="css/style.css?v=28">
-  <script src="js/main.js?v=50" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=31">
+  <script src="js/main.js?v=54" defer></script>
 </head>
 <body class="cv-page">
 
   <header class="rs-top" id="top">
     <div class="wrap">
-      <nav class="topbar topbar--split mono-label" aria-label="Main">
+      <nav class="topbar mono-label" aria-label="Main">
         <a class="topbar__brand" href="index.html"><span>Kim Thu</span> <span class="is-mute">— UXUI Designer</span></a>
         <ul class="topbar__nav">
           <li><a href="work.html">Work</a></li>
-          <li><button class="mono-label" type="button" data-print>Save as PDF ↓</button></li>
+          <li><a href="cv.html" aria-current="page">Resume</a></li>
+          <li><a href="index.html#about">Info</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
+        <button class="topbar__action mono-label" type="button" data-print>Save as PDF ↓</button>
       </nav>
     </div>
   </header>
@@ -120,11 +123,36 @@
     </section>
   </main>
 
-  <footer class="mini-footer">
-    <div class="wrap footer__bar mono-s">
-      <p class="is-soft">© 2026 Pham Thi Kim Thu</p>
-      <a href="work.html">View all projects →</a>
-      <a href="#top">Back to top ↑</a>
+  <footer class="footer" id="contact">
+    <div class="wrap footer__inner">
+      <div class="footer__top">
+        <div class="footer__cta">
+          <p class="label mono-label"><span class="label__sq"></span>(06) Contact</p>
+          <h2 class="footer__headline">Got a complex <br>product? Let’s make it <br><span class="is-accent">obvious.</span></h2>
+        </div>
+
+        <img class="bf bf--footer" src="assets/img/butterfly-footer.png" alt="" width="1584" height="1368" aria-hidden="true">
+
+        <div class="footer__contact">
+          <p class="mono-s is-soft">Get in touch</p>
+          <div class="footer__links">
+            <a href="mailto:phamkimthu1700@gmail.com">phamkimthu1700@gmail.com</a>
+            <a href="tel:+84385971252">0385971252</a>
+          </div>
+          <div class="footer__buttons">
+            <a class="btn btn--accent mono-label" href="work.html">View portfolio ↗</a>
+          </div>
+          <p class="mono-s is-soft">Based in Vietnam · GMT+7</p>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span class="footer__divider" role="presentation"></span>
+        <div class="footer__bar mono-s">
+          <p class="is-soft">© 2026 Pham Thi Kim Thu</p>
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </div>
     </div>
   </footer>
 </body>
