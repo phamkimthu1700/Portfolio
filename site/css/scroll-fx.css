@@ -1,0 +1,6 @@
+/* Home page, scroll effects (js/scroll-fx.js) */
+.tide { position: absolute; z-index: 7; left: 0; bottom: calc(100% - 1px); width: 100%; pointer-events: none; }
+.hero-stage > .tide, .about-stage > .tide { bottom: -1px; }
+.footer.has-tide { border-top-color: transparent; }
+.uncover-host { position: relative; }
+.uncover { position: absolute; z-index: 1; pointer-events: none; }

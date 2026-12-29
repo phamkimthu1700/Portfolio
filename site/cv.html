@@ -9,14 +9,16 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&family=Inter:wght@400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Inter:wght@400&display=swap">
 
   <link rel="stylesheet" href="css/style.css?v=32">
-  <script src="js/main.js?v=55" defer></script>
+  <link rel="stylesheet" href="css/cv-paper.css?v=10">
+  <script src="js/main.js?v=59" defer></script>
+  <script src="js/cv-paper.js?v=4" defer></script>
 </head>
-<body class="cv-page">
+<body class="cv-paper">
 
-  <header class="rs-top" id="top">
+  <header class="ed-top" id="top">
     <div class="wrap">
       <nav class="topbar mono-label" aria-label="Main">
         <a class="topbar__brand" href="index.html"><span>Kim Thu</span> <span class="is-mute">— UXUI Designer</span></a>
@@ -31,103 +33,101 @@
     </div>
   </header>
 
-  <!-- Same layout as the A4 resume in Figma; "Save as PDF" prints it on exactly one A4 page -->
-  <main class="rs">
-    <section class="rs-hero">
-      <div class="rs-in">
-        <figure class="rs-art" aria-label="Portrait of Kim Thu">
-          <span class="rs-art__block" aria-hidden="true"></span>
-          <img class="rs-art__cells" src="assets/img/cv-cells.svg" alt="" aria-hidden="true">
-          <img class="rs-art__img" src="assets/img/portrait-default.png" alt="Portrait of Kim Thu" width="1000" height="1000">
-          <img class="rs-art__img rs-art__img--hover" src="assets/img/portrait-hover.png" alt="" width="1000" height="1000" aria-hidden="true">
-        </figure>
-        <div class="rs-hero__text">
-          <h1 class="rs-name">Pham Thi Kim Thu <span>UXUI Designer</span></h1>
-          <p class="rs-profile">Since 2022, I’ve taken complex products - internal tools, B2B web apps and learning apps - <b>from research and user flows to UI and the design system</b> behind them, working closely with POs, BAs and developers. I make good use of modern tools to streamline my workflow, so more of my time goes into research and the design decisions that matter.</p>
-          <dl class="rs-contact">
-            <div><dt>Email</dt><dd><a href="mailto:phamkimthu1700@gmail.com">phamkimthu1700@gmail.com</a></dd></div>
-            <div><dt>Phone</dt><dd><a href="tel:+84385971252">0385971252</a></dd></div>
-            <div><dt class="sr-only">Portfolio</dt><dd><a class="rs-btn" href="work.html" style="display:block">View portfolio →</a></dd></div>
+  <!-- Resume as an editorial page. The stage stays put, the sheets slide over it; prints on one A4 page -->
+  <main class="ed">
+    <section class="ed-stage">
+      <div class="ed-in">
+        <p class="ed-side" aria-hidden="true"><b>KIM THU</b><span>UXUI Designer<br>Resume 2026</span></p>
+        <div class="ed-meta">
+          <div>
+            <p class="ed-k">Profile</p>
+            <p>Since 2022, I’ve taken complex products - internal tools, B2B web apps and learning apps - <b>from research and user flows to UI and the design system</b> behind them, working closely with POs, BAs and developers. I make good use of modern tools to streamline my workflow, so more of my time goes into research and the design decisions that matter.</p>
+          </div>
+          <dl>
+            <dt class="ed-k">Contact</dt>
+            <dd><a href="mailto:phamkimthu1700@gmail.com">phamkimthu1700@gmail.com</a></dd>
+            <dd><a href="tel:+84385971252">0385971252</a></dd>
+            <dd><a class="ed-go" href="work.html">View portfolio →</a></dd>
           </dl>
         </div>
+        <figure class="ed-art">
+          <span class="ed-art__block" aria-hidden="true"></span>
+          <img class="ed-art__cells" src="assets/img/cv-cells.svg" alt="" width="510" height="524" aria-hidden="true">
+          <img class="ed-p" src="assets/img/portrait-default.png" alt="Portrait of Kim Thu" width="1000" height="1000">
+          <img class="ed-p ed-p--draw" src="assets/img/portrait-hover.png" alt="" width="1000" height="1000" aria-hidden="true">
+        </figure>
+        <h1 class="ed-name">Pham Thi Kim Thu<br><span class="is-accent">UXUI Designer</span></h1>
       </div>
     </section>
 
-    <section class="rs-exp" aria-labelledby="rs-exp">
-      <div class="rs-in">
-        <h2 class="rs-label" id="rs-exp">(01) Experience</h2>
-        <article class="rs-job is-now">
-          <p class="rs-year">2025<span>— Present</span></p>
-          <h3 class="rs-role">UXUI Designer<span>FusionCell</span></h3>
-          <ul>
+    <div class="ed-sheets">
+      <section class="ed-sheet" aria-labelledby="ed-exp">
+        <h2 id="ed-exp">Experience</h2>
+        <article class="ed-row is-now">
+          <p class="ed-year">2025<span class="ed-k">— Present</span></p>
+          <div>
+            <h3>UXUI Designer<span class="ed-k">FusionCell</span></h3>
+            <ul>
             <li>Lead <b>in-depth UX/UI research</b> for the company's products and turn findings into early product ideas.</li>
             <li>Create the <b>company design system</b>: shared components and visual rules the team designs with.</li>
             <li>Design key visuals for company events.</li>
           </ul>
+          </div>
         </article>
-        <article class="rs-job is-now">
-          <p class="rs-year">2023<span>— Present</span></p>
-          <h3 class="rs-role">UXUI Designer<span>Scrumpass · Parallel role</span></h3>
-          <ul>
+        <article class="ed-row is-now">
+          <p class="ed-year">2023<span class="ed-k">— Present</span></p>
+          <div>
+            <h3>UXUI Designer<span class="ed-k">Scrumpass · Parallel role</span></h3>
+            <ul>
             <li>Responsible for UX/UI across the Scrumpass ecosystem of exam-prep products, <b>live with real users and steady revenue</b>.</li>
             <li>Review the UX of the web and mobile apps, document the issues and propose fixes.</li>
             <li>Work with the product and development team as the products grow.</li>
           </ul>
+          </div>
         </article>
-        <article class="rs-job">
-          <p class="rs-year">2022<span>— 2025</span></p>
-          <h3 class="rs-role">UXUI Designer<span>FPT Software</span></h3>
-          <ul>
+        <article class="ed-row">
+          <p class="ed-year">2022<span class="ed-k">— 2025</span></p>
+          <div>
+            <h3>UXUI Designer<span class="ed-k">FPT Software</span></h3>
+            <ul>
             <li>Designed <b>internal products</b> for employees, plus real-estate trading and project-management systems.</li>
             <li>Helped grow and maintain the team's <b>shared design system</b>.</li>
           </ul>
+          </div>
         </article>
-        <article class="rs-job">
-          <p class="rs-year">2019<span>— 2022</span></p>
-          <h3 class="rs-role">Graphic Designer<span>HT Group</span></h3>
-          <ul>
+        <article class="ed-row">
+          <p class="ed-year">2019<span class="ed-k">— 2022</span></p>
+          <div>
+            <h3>Graphic Designer<span class="ed-k">HT Group</span></h3>
+            <ul>
             <li>Created key visuals and graphic design for <b>campaigns, events and media</b>.</li>
           </ul>
+          </div>
         </article>
-      </div>
-    </section>
-
-    <section class="rs-dark">
-      <div class="rs-edge" aria-hidden="true"></div>
-      <div class="rs-in">
-        <img class="rs-bf" src="assets/img/butterfly-cv.png" alt="" width="784" height="379" aria-hidden="true">
-        <h2 class="rs-label">(02) Capabilities</h2>
-        <div class="rs-caps">
-          <div><h3>Product &amp; UX</h3><p>UX research&nbsp;· User interviews&nbsp;· Usability testing&nbsp;· UX review&nbsp;· Information architecture&nbsp;· User flows&nbsp;· Wireframes&nbsp;· Prototyping</p></div>
-          <div><h3>UI &amp; Systems</h3><p>UI for web &amp; mobile&nbsp;· Responsive layouts&nbsp;· Design systems&nbsp;· Components &amp; documentation&nbsp;· Developer handoff</p></div>
-          <div><h3>Visual</h3><p>Key visuals&nbsp;· Graphic design&nbsp;· Typography &amp; colour</p></div>
-        </div>
-        <div class="rs-low">
-          <div>
-            <h2 class="rs-label">(03) Tools</h2>
-            <dl class="rs-tools">
-              <div><dt>Design</dt><dd><span>Figma</span><span>FigJam</span><span>Photoshop</span><span>Illustrator</span><span>InDesign</span></dd></div>
-              <div><dt>Collab</dt><dd><span>Slack</span><span>Notion</span><span>Jira</span><span>Confluence</span><span>Office</span></dd></div>
-              <div><dt>AI</dt><dd><span>Claude</span></dd></div>
-            </dl>
-          </div>
-          <div class="rs-edu">
-            <h2 class="rs-label">(04) Education</h2>
-            <h3>Advanced Diploma in Multimedia</h3>
-            <p class="rs-mono">Arena Multimedia · 2019 — 2023</p>
-            <h2 class="rs-label">(05) Languages</h2>
-            <p>Vietnamese · English</p>
-          </div>
-        </div>
-      </div>
-    </section>
+      </section>
+      <section class="ed-sheet ed-sheet--ink" aria-labelledby="ed-cap">
+        <img class="ed-bf" src="assets/img/butterfly-cv.png" alt="" width="784" height="379" aria-hidden="true">
+        <h2 id="ed-cap">Capabilities</h2>
+        <div class="ed-row"><p class="ed-t">Product &amp; UX</p><div><p>UX research&nbsp;· User interviews&nbsp;· Usability testing&nbsp;· UX review&nbsp;· Information architecture&nbsp;· User flows&nbsp;· Wireframes&nbsp;· Prototyping</p></div></div>
+        <div class="ed-row"><p class="ed-t">UI &amp; Systems</p><div><p>UI for web &amp; mobile&nbsp;· Responsive layouts&nbsp;· Design systems&nbsp;· Components &amp; documentation&nbsp;· Developer handoff</p></div></div>
+        <div class="ed-row"><p class="ed-t">Visual</p><div><p>Key visuals&nbsp;· Graphic design&nbsp;· Typography &amp; colour</p></div></div>
+      </section>
+      <section class="ed-sheet" aria-labelledby="ed-tool">
+        <h2 id="ed-tool">Tools &amp; education</h2>
+        <div class="ed-row"><p class="ed-t">Design</p><div><p>Figma · FigJam · Photoshop · Illustrator · InDesign</p></div></div>
+        <div class="ed-row"><p class="ed-t">Collab</p><div><p>Slack · Notion · Jira · Confluence · Office</p></div></div>
+        <div class="ed-row"><p class="ed-t">AI</p><div><p>Claude</p></div></div>
+        <div class="ed-row"><p class="ed-t">Education</p><div><h3>Advanced Diploma in Multimedia<span class="ed-k">Arena Multimedia · 2019 — 2023</span></h3></div></div>
+        <div class="ed-row"><p class="ed-t">Languages</p><div><p>Vietnamese · English</p></div></div>
+      </section>
+    </div>
   </main>
 
   <footer class="footer" id="contact">
     <div class="wrap footer__inner">
       <div class="footer__top">
         <div class="footer__cta">
-          <p class="label mono-label"><span class="label__sq"></span>(06) Contact</p>
+          <p class="label mono-label"><span class="label__sq"></span>(04) Contact</p>
           <h2 class="footer__headline">Got a complex <br>product? Let’s make it <br><span class="is-accent">obvious.</span></h2>
         </div>
 

@@ -1639,7 +1639,7 @@
   (() => {
     if (reduceMotion || !finePointer.matches) return;
     const R = 90;            // how far from the cursor letters react
-    const SKIP = '.projects, .rs, .sw, a, button, [aria-hidden="true"], [data-local-time], script, style, noscript, canvas';   // links and buttons stay still
+    const SKIP = '.projects, .rs, .ed, .sw, a, button, [aria-hidden="true"], [data-local-time], script, style, noscript, canvas';   // links and buttons stay still
     const BLOCK = 'h1, h2, h3, h4, p, li';
     const hash = (n) => { let h = Math.imul(n + 7919, 374761393); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
     const blocks = new Map();   // block element → { el, chars, push }
