@@ -129,3 +129,7 @@
   .lr__more { grid-template-rows: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .sw *, .sw { transition: none !important; } }
+
+/* About me: the butterfly that follows the cursor (js/work-butterfly.js) */
+.wk-bf { position: absolute; inset: 0; z-index: 5; width: 100%; height: 100%; pointer-events: none; }
+@media print { .wk-bf { display: none; } }
